@@ -1,0 +1,175 @@
+{
+  "version": "4.16.2",
+  "timestamp": "2026-05-10T12:32:59.612Z",
+  "totalCharacters": 15,
+  "passCount": 15,
+  "failCount": 0,
+  "totalDeadEnds": 0,
+  "results": [
+    {
+      "id": "dijun",
+      "name": "帝俊",
+      "status": "✅ 通关",
+      "steps": 36,
+      "pathLength": 36,
+      "exclusiveNodes": 1,
+      "ending": "飞升",
+      "endNode": "ending_ascend",
+      "pathSample": "node_phase1_start → node_phase1_character_intro → node_dijun_sun_star → node_phase1_choice → node_phase1_sense_demon → node_phase1_demon_investigation → node_phase1_escape_success → node_phase1_war_begins → ..."
+    },
+    {
+      "id": "taiyi",
+      "name": "东皇太一",
+      "status": "✅ 通关",
+      "steps": 35,
+      "pathLength": 35,
+      "exclusiveNodes": 0,
+      "ending": "飞升",
+      "endNode": "ending_ascend",
+      "pathSample": "node_phase1_start → node_phase1_character_intro → node_phase1_choice → node_phase1_sense_demon → node_phase1_demon_investigation → node_phase1_escape_success → node_phase1_war_begins → node_phase1_battle_result → ..."
+    },
+    {
+      "id": "laozi",
+      "name": "老子",
+      "status": "✅ 通关",
+      "steps": 35,
+      "pathLength": 35,
+      "exclusiveNodes": 0,
+      "ending": "飞升",
+      "endNode": "ending_ascend",
+      "pathSample": "node_phase1_start → node_phase1_character_intro → node_phase1_choice → node_phase1_sense_demon → node_phase1_demon_investigation → node_phase1_escape_success → node_phase1_war_begins → node_phase1_battle_result → ..."
+    },
+    {
+      "id": "yuan_shi",
+      "name": "元始天尊",
+      "status": "✅ 通关",
+      "steps": 35,
+      "pathLength": 35,
+      "exclusiveNodes": 0,
+      "ending": "飞升",
+      "endNode": "ending_ascend",
+      "pathSample": "node_phase1_start → node_phase1_character_intro → node_phase1_choice → node_phase1_sense_demon → node_phase1_demon_investigation → node_phase1_escape_success → node_phase1_war_begins → node_phase1_battle_result → ..."
+    },
+    {
+      "id": "tongtian",
+      "name": "通天教主",
+      "status": "✅ 通关",
+      "steps": 35,
+      "pathLength": 35,
+      "exclusiveNodes": 0,
+      "ending": "飞升",
+      "endNode": "ending_ascend",
+      "pathSample": "node_phase1_start → node_phase1_character_intro → node_phase1_choice → node_phase1_sense_demon → node_phase1_demon_investigation → node_phase1_escape_success → node_phase1_war_begins → node_phase1_battle_result → ..."
+    },
+    {
+      "id": "kunpeng",
+      "name": "鲲鹏",
+      "status": "✅ 通关",
+      "steps": 36,
+      "pathLength": 36,
+      "exclusiveNodes": 1,
+      "ending": "飞升",
+      "endNode": "ending_ascend",
+      "pathSample": "node_phase1_start → node_phase1_character_intro → node_kunpeng_opportunity → node_phase1_choice → node_phase1_sense_demon → node_phase1_demon_investigation → node_phase1_escape_success → node_phase1_war_begins → ..."
+    },
+    {
+      "id": "hongyun",
+      "name": "红云",
+      "status": "✅ 通关",
+      "steps": 35,
+      "pathLength": 35,
+      "exclusiveNodes": 0,
+      "ending": "飞升",
+      "endNode": "ending_ascend",
+      "pathSample": "node_phase1_start → node_phase1_character_intro → node_phase1_choice → node_phase1_sense_demon → node_phase1_demon_investigation → node_phase1_escape_success → node_phase1_war_begins → node_phase1_battle_result → ..."
+    },
+    {
+      "id": "minghe",
+      "name": "冥河",
+      "status": "✅ 通关",
+      "steps": 35,
+      "pathLength": 35,
+      "exclusiveNodes": 0,
+      "ending": "飞升",
+      "endNode": "ending_ascend",
+      "pathSample": "node_phase1_start → node_phase1_character_intro → node_phase1_choice → node_phase1_sense_demon → node_phase1_demon_investigation → node_phase1_escape_success → node_phase1_war_begins → node_phase1_battle_result → ..."
+    },
+    {
+      "id": "xiwangmu",
+      "name": "西王母",
+      "status": "✅ 通关",
+      "steps": 35,
+      "pathLength": 35,
+      "exclusiveNodes": 0,
+      "ending": "飞升",
+      "endNode": "ending_ascend",
+      "pathSample": "node_phase1_start → node_phase1_character_intro → node_phase1_choice → node_phase1_sense_demon → node_phase1_demon_investigation → node_phase1_escape_success → node_phase1_war_begins → node_phase1_battle_result → ..."
+    },
+    {
+      "id": "changxi",
+      "name": "常羲",
+      "status": "✅ 通关",
+      "steps": 36,
+      "pathLength": 36,
+      "exclusiveNodes": 1,
+      "ending": "飞升",
+      "endNode": "ending_ascend",
+      "pathSample": "node_phase1_start → node_phase1_character_intro → node_changxi_moon → node_phase1_choice → node_phase1_sense_demon → node_phase1_demon_investigation → node_phase1_escape_success → node_phase1_war_begins → ..."
+    },
+    {
+      "id": "nuwa",
+      "name": "女娲",
+      "status": "✅ 通关",
+      "steps": 35,
+      "pathLength": 35,
+      "exclusiveNodes": 0,
+      "ending": "飞升",
+      "endNode": "ending_ascend",
+      "pathSample": "node_phase1_start → node_phase1_character_intro → node_phase1_choice → node_phase1_sense_demon → node_phase1_demon_investigation → node_phase1_escape_success → node_phase1_war_begins → node_phase1_battle_result → ..."
+    },
+    {
+      "id": "hou_tu",
+      "name": "后土",
+      "status": "✅ 通关",
+      "steps": 35,
+      "pathLength": 35,
+      "exclusiveNodes": 0,
+      "ending": "飞升",
+      "endNode": "ending_ascend",
+      "pathSample": "node_phase1_start → node_phase1_character_intro → node_phase1_choice → node_phase1_sense_demon → node_phase1_demon_investigation → node_phase1_escape_success → node_phase1_war_begins → node_phase1_battle_result → ..."
+    },
+    {
+      "id": "yuan_feng",
+      "name": "元凤",
+      "status": "✅ 通关",
+      "steps": 35,
+      "pathLength": 35,
+      "exclusiveNodes": 0,
+      "ending": "飞升",
+      "endNode": "ending_ascend",
+      "pathSample": "node_phase1_start → node_phase1_character_intro → node_phase1_choice → node_phase1_sense_demon → node_phase1_demon_investigation → node_phase1_escape_success → node_phase1_war_begins → node_phase1_battle_result → ..."
+    },
+    {
+      "id": "zu_long",
+      "name": "祖龙",
+      "status": "✅ 通关",
+      "steps": 35,
+      "pathLength": 35,
+      "exclusiveNodes": 0,
+      "ending": "飞升",
+      "endNode": "ending_ascend",
+      "pathSample": "node_phase1_start → node_phase1_character_intro → node_phase1_choice → node_phase1_sense_demon → node_phase1_demon_investigation → node_phase1_escape_success → node_phase1_war_begins → node_phase1_battle_result → ..."
+    },
+    {
+      "id": "shi_qi_lin",
+      "name": "始麒麟",
+      "status": "✅ 通关",
+      "steps": 35,
+      "pathLength": 35,
+      "exclusiveNodes": 0,
+      "ending": "飞升",
+      "endNode": "ending_ascend",
+      "pathSample": "node_phase1_start → node_phase1_character_intro → node_phase1_choice → node_phase1_sense_demon → node_phase1_demon_investigation → node_phase1_escape_success → node_phase1_war_begins → node_phase1_battle_result → ..."
+    }
+  ]
+}

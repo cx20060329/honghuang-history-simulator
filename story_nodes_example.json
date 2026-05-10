@@ -1,0 +1,937 @@
+{
+  "storyNodes": [
+    {
+      "id": "node_phase_dragon_phoenix_start",
+      "chapter": "第一章·龙凤初劫",
+      "phase": "dragon_phoenix_war",
+      "type": "story",
+      "title": "天地初开",
+      "content": "混沌初分，盘古开天。清气上升为天，浊气下沉为地。\n\n你于混沌中孕育千万载，今日终于化形而出。放眼洪荒，龙族霸四海，凤族据不死火山，麒麟族统中央大地。\n\n三族鼎立，表面相安无事，暗地里却暗流涌动……",
+      "autoNextId": "node_first_choice"
+    },
+    {
+      "id": "node_first_choice",
+      "chapter": "第一章·龙凤初劫",
+      "phase": "dragon_phoenix_war",
+      "type": "choice",
+      "title": "初入洪荒",
+      "content": "你初次行走于洪荒大地，感受到天地间充沛的灵气。远处传来阵阵龙吟凤鸣，三族的势力范围清晰可见。\n\n你该如何抉择？",
+      "choices": [
+        {
+          "id": "choice_explore_alone",
+          "text": "独自游历，观察局势",
+          "description": "保持中立，积蓄实力",
+          "effects": [
+            { "type": "attribute_change", "target": "daohang", "value": 5 },
+            { "type": "set_flag", "target": "flag_explore_alone", "value": true }
+          ],
+          "nextNodeId": "node_sense_demon"
+        },
+        {
+          "id": "choice_visit_dragon",
+          "text": "前往东海，拜访龙族",
+          "description": "与龙族建立联系",
+          "conditions": [
+            { "type": "attribute", "target": "genjiao", "operator": ">=", "value": 85 }
+          ],
+          "effects": [
+            { "type": "relationship_change", "target": "zu_long", "value": 10 },
+            { "type": "set_flag", "target": "flag_visit_dragon", "value": true }
+          ],
+          "nextNodeId": "node_dragon_palace"
+        },
+        {
+          "id": "choice_visit_phoenix",
+          "text": "前往不死火山，拜访凤族",
+          "description": "与凤族建立联系",
+          "conditions": [
+            { "type": "attribute", "target": "genjiao", "operator": ">=", "value": 85 }
+          ],
+          "effects": [
+            { "type": "relationship_change", "target": "yuan_feng", "value": 10 },
+            { "type": "set_flag", "target": "flag_visit_phoenix", "value": true }
+          ],
+          "nextNodeId": "node_phoenix_mountain"
+        },
+        {
+          "id": "choice_find_secluded",
+          "text": "寻一处洞府，闭关修炼",
+          "description": "远离纷争，专注修行",
+          "effects": [
+            { "type": "attribute_change", "target": "daohang", "value": 10 },
+            { "type": "attribute_change", "target": "shengwang", "value": -5 }
+          ],
+          "nextNodeId": "node_secluded_training"
+        }
+      ]
+    },
+    {
+      "id": "node_dragon_palace",
+      "chapter": "第一章·龙凤初劫",
+      "phase": "dragon_phoenix_war",
+      "type": "story",
+      "title": "东海龙宫",
+      "content": "你来到东海，只见波涛汹涌，一座宏伟的水晶宫殿矗立海底。\n\n祖龙亲自接见了你。这位龙族始祖威严无比，周身龙气缭绕。\n\n「道友远道而来，有失远迎。」祖龙的声音如雷鸣般回荡，「不知道友此来，有何贵干？」",
+      "effects": [
+        { "type": "relationship_change", "target": "zu_long", "value": 5 }
+      ],
+      "choices": [
+        {
+          "id": "choice_dragon_alliance",
+          "text": "提议与龙族结盟",
+          "description": "与龙族建立更深厚的关系",
+          "effects": [
+            { "type": "relationship_change", "target": "zu_long", "value": 15 },
+            { "type": "relationship_change", "target": "yuan_feng", "value": -10 },
+            { "type": "relationship_change", "target": "shi_qi_lin", "value": -10 },
+            { "type": "set_flag", "target": "flag_dragon_alliance", "value": true }
+          ],
+          "nextNodeId": "node_sense_demon"
+        },
+        {
+          "id": "choice_dragon_warn",
+          "text": "暗示龙族谨慎行事",
+          "description": "委婉提醒祖龙注意暗处的威胁",
+          "conditions": [
+            { "type": "attribute", "target": "xinxing", "operator": ">=", "value": 60 }
+          ],
+          "effects": [
+            { "type": "relationship_change", "target": "zu_long", "value": 5 },
+            { "type": "set_flag", "target": "flag_warned_dragon", "value": true }
+          ],
+          "nextNodeId": "node_sense_demon"
+        },
+        {
+          "id": "choice_dragon_leave",
+          "text": "简单寒暄后告辞",
+          "description": "保持距离",
+          "nextNodeId": "node_sense_demon"
+        }
+      ]
+    },
+    {
+      "id": "node_phoenix_mountain",
+      "chapter": "第一章·龙凤初劫",
+      "phase": "dragon_phoenix_war",
+      "type": "story",
+      "title": "不死火山",
+      "content": "你来到不死火山，炽热的火焰气息扑面而来。这里是凤族的圣地，涅槃之火永不熄灭。\n\n元凤在火山深处接见了你。她的身姿优雅而威严，周身环绕着五彩神光。\n\n「道友能来到此地，想必也是非凡之辈。」元凤的声音清冷，「凤族不喜俗务，但道友若有要事，但说无妨。」",
+      "effects": [
+        { "type": "relationship_change", "target": "yuan_feng", "value": 5 }
+      ],
+      "choices": [
+        {
+          "id": "choice_phoenix_alliance",
+          "text": "提议与凤族结盟",
+          "description": "与凤族建立更深厚的关系",
+          "effects": [
+            { "type": "relationship_change", "target": "yuan_feng", "value": 15 },
+            { "type": "relationship_change", "target": "zu_long", "value": -10 },
+            { "type": "relationship_change", "target": "shi_qi_lin", "value": -10 },
+            { "type": "set_flag", "target": "flag_phoenix_alliance", "value": true }
+          ],
+          "nextNodeId": "node_sense_demon"
+        },
+        {
+          "id": "choice_phoenix_warn",
+          "text": "暗示凤族谨慎行事",
+          "description": "委婉提醒元凤注意暗处的威胁",
+          "conditions": [
+            { "type": "attribute", "target": "xinxing", "operator": ">=", "value": 60 }
+          ],
+          "effects": [
+            { "type": "relationship_change", "target": "yuan_feng", "value": 5 },
+            { "type": "set_flag", "target": "flag_warned_phoenix", "value": true }
+          ],
+          "nextNodeId": "node_sense_demon"
+        },
+        {
+          "id": "choice_phoenix_leave",
+          "text": "简单寒暄后告辞",
+          "description": "保持距离",
+          "nextNodeId": "node_sense_demon"
+        }
+      ]
+    },
+    {
+      "id": "node_secluded_training",
+      "chapter": "第一章·龙凤初劫",
+      "phase": "dragon_phoenix_war",
+      "type": "story",
+      "title": "闭关修炼",
+      "content": "你寻得一处灵气充沛的洞府，开始闭关修炼。\n\n岁月如梭，转眼间数百年过去。你的道行大有精进，但外面的世界也在悄然变化。\n\n一日，你从入定中惊醒，感受到天地间涌动的杀气。三族之间的矛盾，似乎已经到了不可调和的地步……",
+      "effects": [
+        { "type": "attribute_change", "target": "daohang", "value": 15 },
+        { "type": "set_flag", "target": "flag_secluded_years", "value": true }
+      ],
+      "autoNextId": "node_sense_demon"
+    },
+    {
+      "id": "node_sense_demon",
+      "chapter": "第一章·龙凤初劫",
+      "phase": "dragon_phoenix_war",
+      "type": "milestone",
+      "title": "察觉魔踪",
+      "milestone": "milestone_sense_demon",
+      "content": "你行走于洪荒，渐渐察觉到一丝异样。\n\n天地间的灵气似乎被某种力量搅动，三族之间的关系也在悄然变化。原本只是小规模的摩擦，如今却愈演愈烈。\n\n一日，你在西方须弥山附近，感受到一股极其隐晦却邪恶的气息。那气息一闪而逝，却让你心中警铃大作。\n\n「这是……魔气？」",
+      "effects": [
+        { "type": "set_flag", "target": "flag_sensed_demon", "value": true }
+      ],
+      "choices": [
+        {
+          "id": "choice_investigate_demon",
+          "text": "深入调查这股魔气",
+          "description": "风险与机遇并存",
+          "conditions": [
+            { "type": "attribute", "target": "daohang", "operator": ">=", "value": 75 }
+          ],
+          "effects": [
+            { "type": "attribute_change", "target": "qiyun", "value": -5 },
+            { "type": "set_flag", "target": "flag_investigate_demon", "value": true }
+          ],
+          "nextNodeId": "node_demon_investigation"
+        },
+        {
+          "id": "choice_report_hongjun",
+          "text": "将此事告知鸿钧道人",
+          "description": "寻求强者帮助",
+          "conditions": [
+            { "type": "relationship", "target": "hongjun", "operator": ">=", "value": 30 }
+          ],
+          "effects": [
+            { "type": "relationship_change", "target": "hongjun", "value": 15 },
+            { "type": "set_flag", "target": "flag_reported_hongjun", "value": true }
+          ],
+          "nextNodeId": "node_hongjun_response"
+        },
+        {
+          "id": "choice_ignore_demon",
+          "text": "装作不知，继续观察",
+          "description": "明哲保身",
+          "effects": [
+            { "type": "attribute_change", "target": "xinxing", "value": -5 },
+            { "type": "set_flag", "target": "flag_ignored_demon", "value": true }
+          ],
+          "nextNodeId": "node_demon_influence_grows"
+        },
+        {
+          "id": "choice_warn_three_clans",
+          "text": "分别警告三族族长",
+          "description": "试图阻止可能的冲突",
+          "conditions": [
+            { "type": "attribute", "target": "shengwang", "operator": ">=", "value": 60 }
+          ],
+          "effects": [
+            { "type": "relationship_change", "target": "zu_long", "value": 5 },
+            { "type": "relationship_change", "target": "yuan_feng", "value": 5 },
+            { "type": "relationship_change", "target": "shi_qi_lin", "value": 5 },
+            { "type": "set_flag", "target": "flag_warned_three_clans", "value": true }
+          ],
+          "nextNodeId": "node_three_clans_warning"
+        }
+      ]
+    },
+    {
+      "id": "node_demon_investigation",
+      "chapter": "第一章·龙凤初劫",
+      "phase": "dragon_phoenix_war",
+      "type": "story",
+      "title": "魔影重重",
+      "content": "你悄然潜入须弥山深处，那股魔气愈发浓郁。\n\n在一处隐秘的洞府中，你发现了一个惊人的秘密——有人在暗中挑拨三族关系！\n\n「龙族霸占四海，意图吞并洪荒……」\n「凤族野心勃勃，欲火烧尽万物……」\n「麒麟族伪善，实则觊觎中央……」\n\n这些流言如毒蛇般在三族间传播，而源头，正是这位自称「魔祖」的存在——罗睺！\n\n你正欲离开，却感到一道冰冷的目光落在身上……",
+      "effects": [
+        { "type": "set_flag", "target": "flag_found_luohuo", "value": true }
+      ],
+      "choices": [
+        {
+          "id": "choice_escape_fast",
+          "text": "施展遁术，迅速逃离",
+          "effects": [
+            { "type": "attribute_change", "target": "qiyun", "value": -10 }
+          ],
+          "probability": { "base": 0.7, "modifiedBy": "daohang" },
+          "nextNodeId": "node_escape_success"
+        },
+        {
+          "id": "choice_face_luohuo",
+          "text": "现身与罗睺对峙",
+          "description": "极其危险的选择",
+          "conditions": [
+            { "type": "attribute", "target": "daohang", "operator": ">=", "value": 85 }
+          ],
+          "effects": [
+            { "type": "relationship_change", "target": "luohuo", "value": -50 },
+            { "type": "set_flag", "target": "flag_met_luohuo", "value": true }
+          ],
+          "nextNodeId": "node_luohuo_confrontation"
+        },
+        {
+          "id": "choice_pretend_surrender",
+          "text": "假装投靠罗睺",
+          "description": "以退为进",
+          "conditions": [
+            { "type": "attribute", "target": "xinxing", "operator": "<=", "value": 50 }
+          ],
+          "effects": [
+            { "type": "relationship_change", "target": "luohuo", "value": 20 },
+            { "type": "set_flag", "target": "flag_fake_surrender", "value": true }
+          ],
+          "nextNodeId": "node_luohuo_test"
+        }
+      ]
+    },
+    {
+      "id": "node_luohuo_test",
+      "chapter": "第一章·龙凤初劫",
+      "phase": "dragon_phoenix_war",
+      "type": "story",
+      "title": "魔祖试探",
+      "content": "「哦？愿意投靠吾？」罗睺饶有兴致地打量着你，「有趣……但吾如何知道你是真心还是假意？」\n\n他伸出手，一团黑色的魔气在掌心翻涌。\n\n「若你真心投靠，便吞下这团魔气。它会与你的元神融合，让你成为吾的属下。」\n\n你知道，一旦吞下这团魔气，你将永远受制于罗睺。但若拒绝，他必会起疑……",
+      "choices": [
+        {
+          "id": "choice_swallow_demon_qi",
+          "text": "吞下魔气",
+          "description": "彻底投靠罗睺",
+          "effects": [
+            { "type": "attribute_change", "target": "xinxing", "value": -30 },
+            { "type": "attribute_change", "target": "daohang", "value": 10 },
+            { "type": "relationship_change", "target": "luohuo", "value": 50 },
+            { "type": "relationship_change", "target": "hongjun", "value": -50 },
+            { "type": "set_flag", "target": "flag_demon_follower", "value": true }
+          ],
+          "nextNodeId": "node_demon_path_start"
+        },
+        {
+          "id": "choice_refuse_trick",
+          "text": "以退为进，寻找机会",
+          "description": "假装犹豫，寻找脱身之机",
+          "conditions": [
+            { "type": "attribute", "target": "xinxing", "operator": "<=", "value": 40 }
+          ],
+          "effects": [
+            { "type": "relationship_change", "target": "luohuo", "value": -10 }
+          ],
+          "nextNodeId": "node_luohuo_suspicion"
+        },
+        {
+          "id": "choice_reveal_true_intent",
+          "text": "表明真实来意",
+          "description": "坦白你是来调查的",
+          "conditions": [
+            { "type": "attribute", "target": "daohang", "operator": ">=", "value": 90 }
+          ],
+          "effects": [
+            { "type": "relationship_change", "target": "luohuo", "value": -80 },
+            { "type": "set_flag", "target": "flag_revealed_to_luohuo", "value": true }
+          ],
+          "nextNodeId": "node_luohuo_confrontation"
+        }
+      ]
+    },
+    {
+      "id": "node_luohuo_suspicion",
+      "chapter": "第一章·龙凤初劫",
+      "phase": "dragon_phoenix_war",
+      "type": "story",
+      "title": "魔祖疑心",
+      "content": "「犹豫？」罗睺的眼中闪过一丝寒光，「吾最不喜欢犹豫的人。」\n\n他猛然出手，一道魔气直逼你的面门！\n\n「既然你不愿，那便留下吧！」",
+      "effects": [
+        { "type": "attribute_change", "target": "qiyun", "value": -15 }
+      ],
+      "choices": [
+        {
+          "id": "choice_fight_back",
+          "text": "奋力反击",
+          "description": "与罗睺一战",
+          "conditions": [
+            { "type": "attribute", "target": "daohang", "operator": ">=", "value": 85 }
+          ],
+          "nextNodeId": "node_luohuo_battle"
+        },
+        {
+          "id": "choice_escape_desperate",
+          "text": "拼死逃脱",
+          "description": "全力施展遁术",
+          "effects": [
+            { "type": "attribute_change", "target": "qiyun", "value": -20 }
+          ],
+          "probability": { "base": 0.5, "modifiedBy": "qiyun" },
+          "nextNodeId": "node_escape_success"
+        }
+      ]
+    },
+    {
+      "id": "node_demon_path_start",
+      "chapter": "第一章·龙凤初劫",
+      "phase": "dragon_phoenix_war",
+      "type": "story",
+      "title": "魔道之路",
+      "content": "你吞下了那团魔气，感受到它在你体内翻涌，与你的元神融合。\n\n「很好。」罗睺满意地点头，「从今以后，你便是吾的属下。三族之战，你需从中推波助澜，让战争更加惨烈。」\n\n你感到自己的心性在逐渐改变，一些曾经坚持的东西正在消散……\n\n但你也获得了强大的力量，以及罗睺的信任。",
+      "effects": [
+        { "type": "attribute_change", "target": "daohang", "value": 20 },
+        { "type": "add_item", "target": "item_demon_qi" }
+      ],
+      "autoNextId": "node_three_clans_war_begins"
+    },
+    {
+      "id": "node_hongjun_response",
+      "chapter": "第一章·龙凤初劫",
+      "phase": "dragon_phoenix_war",
+      "type": "story",
+      "title": "道祖之谋",
+      "content": "你找到鸿钧道人，将发现魔气之事告知。\n\n鸿钧神色平静，似乎早已知晓。「罗睺……」他轻声道，「魔道与吾道，终有一战。」\n\n「你既已察觉，便是有缘。此乃造化玉碟碎片，可助你修行。」\n\n鸿钧递给你一块玉碟碎片，你感受到其中蕴含的大道至理。\n\n「三族之劫，非你所能阻止。但你可以选择……在其中扮演何种角色。」",
+      "effects": [
+        { "type": "add_item", "target": "item_jade_disc_fragment" },
+        { "type": "attribute_change", "target": "daohang", "value": 10 },
+        { "type": "relationship_change", "target": "hongjun", "value": 20 }
+      ],
+      "autoNextId": "node_three_clans_tension"
+    },
+    {
+      "id": "node_three_clans_warning",
+      "chapter": "第一章·龙凤初劫",
+      "phase": "dragon_phoenix_war",
+      "type": "story",
+      "title": "三族反应",
+      "content": "你分别拜访三族族长，将发现魔气之事告知。\n\n祖龙冷哼：「区区魔物，也敢在龙族面前猖狂？吾自会处理。」\n\n元凤叹息：「吾已察觉……但族中年轻一辈已被仇恨蒙蔽，吾亦无力阻止。」\n\n始麒麟沉默良久：「多谢道友告知。但……因果已深，怕是难以化解。」\n\n三族族长虽然知晓了真相，但积怨已深，似乎难以回头……",
+      "effects": [
+        { "type": "attribute_change", "target": "shengwang", "value": 10 },
+        { "type": "set_flag", "target": "flag_three_clans_know", "value": true }
+      ],
+      "choices": [
+        {
+          "id": "choice_mediate_peace",
+          "text": "尝试调解三族矛盾",
+          "description": "几乎不可能成功",
+          "conditions": [
+            { "type": "attribute", "target": "shengwang", "operator": ">=", "value": 70 },
+            { "type": "attribute", "target": "xinxing", "operator": ">=", "value": 70 }
+          ],
+          "effects": [
+            { "type": "attribute_change", "target": "qiyun", "value": -15 },
+            { "type": "set_flag", "target": "flag_tried_mediate", "value": true }
+          ],
+          "nextNodeId": "node_mediation_attempt"
+        },
+        {
+          "id": "choice_prepare_war",
+          "text": "为即将到来的大战做准备",
+          "description": "接受现实",
+          "nextNodeId": "node_prepare_war"
+        },
+        {
+          "id": "choice_seek_allies",
+          "text": "寻找其他先天神魔结盟",
+          "description": "团结力量",
+          "nextNodeId": "node_seek_allies"
+        }
+      ]
+    },
+    {
+      "id": "node_prepare_war",
+      "chapter": "第一章·龙凤初劫",
+      "phase": "dragon_phoenix_war",
+      "type": "story",
+      "title": "备战时刻",
+      "content": "你决定为即将到来的大战做准备。\n\n在接下来的日子里，你四处搜寻灵材，炼制法宝，提升修为。你也暗中观察三族的动向，寻找可能的盟友。\n\n终于，那一天来临了——三族全面开战的消息传遍了洪荒。",
+      "effects": [
+        { "type": "attribute_change", "target": "daohang", "value": 10 },
+        { "type": "set_flag", "target": "flag_prepared_for_war", "value": true }
+      ],
+      "autoNextId": "node_three_clans_war_begins"
+    },
+    {
+      "id": "node_seek_allies",
+      "chapter": "第一章·龙凤初劫",
+      "phase": "dragon_phoenix_war",
+      "type": "story",
+      "title": "寻找盟友",
+      "content": "你决定寻找其他先天神魔，共同应对即将到来的危机。\n\n你先后拜访了镇元子、红云、西王母等人。虽然大多数人选择观望，但也有几位愿意与你结盟。\n\n「三族之战，吾等不便插手。但若魔祖罗睺有所行动，吾等自当出手。」镇元子如是说。\n\n你感到一丝安慰——至少，你不是孤军奋战。",
+      "effects": [
+        { "type": "relationship_change", "target": "zhenyuanzi", "value": 15 },
+        { "type": "relationship_change", "target": "hongyun", "value": 10 },
+        { "type": "set_flag", "target": "flag_has_allies", "value": true }
+      ],
+      "autoNextId": "node_three_clans_war_begins"
+    },
+    {
+      "id": "node_demon_influence_grows",
+      "chapter": "第一章·龙凤初劫",
+      "phase": "dragon_phoenix_war",
+      "type": "story",
+      "title": "暗流汹涌",
+      "content": "你选择装作不知，继续观察局势。\n\n然而，事态的发展超出了你的预期。三族之间的冲突愈发激烈，小规模的摩擦演变成了局部战争。\n\n龙族与凤族在东海边界大战，麒麟族趁机扩张领地。洪荒大地血流成河，无数生灵涂炭。\n\n你隐约感到，那股魔气正在不断壮大，似乎在以三族的仇恨为食……",
+      "effects": [
+        { "type": "attribute_change", "target": "qiyun", "value": -5 },
+        { "type": "set_flag", "target": "flag_war_escalated", "value": true }
+      ],
+      "autoNextId": "node_three_clans_war_begins"
+    },
+    {
+      "id": "node_three_clans_tension",
+      "chapter": "第一章·龙凤初劫",
+      "phase": "dragon_phoenix_war",
+      "type": "choice",
+      "title": "风雨欲来",
+      "content": "离开鸿钧后，你感受到洪荒的气氛愈发紧张。\n\n三族之间的摩擦已经演变成了公开的冲突。龙族与凤族在东海边界对峙，麒麟族在暗中积蓄力量。\n\n你该如何行动？",
+      "choices": [
+        {
+          "id": "choice_join_dragon",
+          "text": "加入龙族阵营",
+          "description": "与龙族共进退",
+          "conditions": [
+            { "type": "relationship", "target": "zu_long", "operator": ">=", "value": 20 }
+          ],
+          "effects": [
+            { "type": "relationship_change", "target": "zu_long", "value": 20 },
+            { "type": "relationship_change", "target": "yuan_feng", "value": -15 },
+            { "type": "relationship_change", "target": "shi_qi_lin", "value": -10 },
+            { "type": "set_flag", "target": "flag_joined_dragon", "value": true }
+          ],
+          "nextNodeId": "node_dragon_faction"
+        },
+        {
+          "id": "choice_join_phoenix",
+          "text": "加入凤族阵营",
+          "description": "与凤族共进退",
+          "conditions": [
+            { "type": "relationship", "target": "yuan_feng", "operator": ">=", "value": 20 }
+          ],
+          "effects": [
+            { "type": "relationship_change", "target": "yuan_feng", "value": 20 },
+            { "type": "relationship_change", "target": "zu_long", "value": -15 },
+            { "type": "relationship_change", "target": "shi_qi_lin", "value": -10 },
+            { "type": "set_flag", "target": "flag_joined_phoenix", "value": true }
+          ],
+          "nextNodeId": "node_phoenix_faction"
+        },
+        {
+          "id": "choice_stay_neutral",
+          "text": "保持中立，积蓄力量",
+          "description": "不卷入纷争",
+          "effects": [
+            { "type": "attribute_change", "target": "daohang", "value": 5 },
+            { "type": "set_flag", "target": "flag_neutral", "value": true }
+          ],
+          "nextNodeId": "node_neutral_path"
+        },
+        {
+          "id": "choice_find_luohuo",
+          "text": "追踪罗睺的踪迹",
+          "description": "直击源头",
+          "conditions": [
+            { "type": "flag", "target": "flag_found_luohuo", "operator": "==", "value": false },
+            { "type": "attribute", "target": "daohang", "operator": ">=", "value": 80 }
+          ],
+          "nextNodeId": "node_demon_investigation"
+        }
+      ]
+    },
+    {
+      "id": "node_dragon_faction",
+      "chapter": "第一章·龙凤初劫",
+      "phase": "dragon_phoenix_war",
+      "type": "story",
+      "title": "龙族阵营",
+      "content": "你选择加入龙族阵营。祖龙对你表示欢迎，并赐予你一件龙族宝物。\n\n「道友既然愿意相助，吾自当以礼相待。」祖龙说道，「龙族与凤族、麒麟族的战争即将全面爆发，道友可愿为先锋？」",
+      "effects": [
+        { "type": "add_item", "target": "item_dragon_scale" },
+        { "type": "attribute_change", "target": "shengwang", "value": 10 }
+      ],
+      "autoNextId": "node_three_clans_war_begins"
+    },
+    {
+      "id": "node_phoenix_faction",
+      "chapter": "第一章·龙凤初劫",
+      "phase": "dragon_phoenix_war",
+      "type": "story",
+      "title": "凤族阵营",
+      "content": "你选择加入凤族阵营。元凤对你表示欢迎，并赐予你一件凤族宝物。\n\n「道友慧眼识珠，吾甚欣慰。」元凤说道，「凤族与龙族的战争不可避免，道友可愿助吾一臂之力？」",
+      "effects": [
+        { "type": "add_item", "target": "item_phoenix_feather" },
+        { "type": "attribute_change", "target": "shengwang", "value": 10 }
+      ],
+      "autoNextId": "node_three_clans_war_begins"
+    },
+    {
+      "id": "node_neutral_path",
+      "chapter": "第一章·龙凤初劫",
+      "phase": "dragon_phoenix_war",
+      "type": "story",
+      "title": "中立之道",
+      "content": "你选择保持中立，不卷入三族的纷争。\n\n你在一旁静静观察，积蓄力量。虽然三族都曾派人拉拢你，但你始终保持着距离。\n\n「三族之战，必有渔翁得利者。」你心中暗想，「但那渔翁，不会是我。」",
+      "effects": [
+        { "type": "attribute_change", "target": "daohang", "value": 10 },
+        { "type": "attribute_change", "target": "xinxing", "value": 5 },
+        { "type": "set_flag", "target": "flag_stayed_neutral", "value": true }
+      ],
+      "autoNextId": "node_three_clans_war_begins"
+    },
+    {
+      "id": "node_three_clans_war_begins",
+      "chapter": "第一章·龙凤初劫",
+      "phase": "dragon_phoenix_war",
+      "type": "milestone",
+      "title": "三族开战",
+      "milestone": "milestone_three_clan_war_start",
+      "content": "终于，三族全面开战了。\n\n祖龙率领龙族大军，从四海而出，欲一统洪荒。\n\n元凤带领凤族精锐，从不死火山腾空而起，与龙族在空中激战。\n\n始麒麟统帅麒麟族与走兽一族，从中央大地杀出，意图坐收渔翁之利。\n\n洪荒大地，血流成河。三族精锐尽出，杀得天昏地暗。\n\n而在这混乱之中，你隐约看到西方须弥山方向，有一道黑色的身影在狂笑……",
+      "effects": [
+        { "type": "set_flag", "target": "flag_war_started", "value": true }
+      ],
+      "choices": [
+        {
+          "id": "choice_join_battle",
+          "text": "加入战场，选择一方助战",
+          "nextNodeId": "node_choose_faction_battle"
+        },
+        {
+          "id": "choice_protect_civilians",
+          "text": "救助无辜生灵",
+          "description": "功德无量",
+          "effects": [
+            { "type": "attribute_change", "target": "qiyun", "value": 10 },
+            { "type": "attribute_change", "target": "shengwang", "value": 10 }
+          ],
+          "nextNodeId": "node_rescue_civilians"
+        },
+        {
+          "id": "choice_hunt_luohuo",
+          "text": "趁乱寻找罗睺",
+          "description": "斩草除根",
+          "conditions": [
+            { "type": "attribute", "target": "daohang", "operator": ">=", "value": 85 }
+          ],
+          "effects": [
+            { "type": "set_flag", "target": "flag_hunt_luohuo", "value": true }
+          ],
+          "nextNodeId": "node_luohuo_confrontation"
+        },
+        {
+          "id": "choice_retreat_safety",
+          "text": "退守洞府，静观其变",
+          "description": "明哲保身",
+          "effects": [
+            { "type": "attribute_change", "target": "xinxing", "value": -5 }
+          ],
+          "nextNodeId": "node_wait_out_war"
+        }
+      ]
+    },
+    {
+      "id": "node_choose_faction_battle",
+      "chapter": "第一章·龙凤初劫",
+      "phase": "dragon_phoenix_war",
+      "type": "choice",
+      "title": "选择阵营",
+      "content": "你决定加入战场。三族都在激战，你选择帮助哪一方？",
+      "choices": [
+        {
+          "id": "choice_battle_dragon",
+          "text": "助龙族作战",
+          "conditions": [
+            { "type": "flag", "target": "flag_joined_dragon", "operator": "==", "value": true }
+          ],
+          "effects": [
+            { "type": "attribute_change", "target": "shengwang", "value": 15 },
+            { "type": "attribute_change", "target": "qiyun", "value": -10 }
+          ],
+          "nextNodeId": "node_battle_result_dragon"
+        },
+        {
+          "id": "choice_battle_phoenix",
+          "text": "助凤族作战",
+          "conditions": [
+            { "type": "flag", "target": "flag_joined_phoenix", "operator": "==", "value": true }
+          ],
+          "effects": [
+            { "type": "attribute_change", "target": "shengwang", "value": 15 },
+            { "type": "attribute_change", "target": "qiyun", "value": -10 }
+          ],
+          "nextNodeId": "node_battle_result_phoenix"
+        },
+        {
+          "id": "choice_battle_qilin",
+          "text": "助麒麟族作战",
+          "effects": [
+            { "type": "attribute_change", "target": "shengwang", "value": 15 },
+            { "type": "attribute_change", "target": "qiyun", "value": -10 }
+          ],
+          "nextNodeId": "node_battle_result_qilin"
+        }
+      ]
+    },
+    {
+      "id": "node_battle_result_dragon",
+      "chapter": "第一章·龙凤初劫",
+      "phase": "dragon_phoenix_war",
+      "type": "story",
+      "title": "龙族之战",
+      "content": "你与龙族并肩作战，在战场上大显神威。\n\n然而，三族之战的惨烈超乎想象。无数生灵陨落，洪荒大地血流成河。\n\n最终，龙族虽然取得了一些胜利，但祖龙也身受重伤，龙族元气大伤。",
+      "effects": [
+        { "type": "attribute_change", "target": "daohang", "value": 5 },
+        { "type": "relationship_change", "target": "zu_long", "value": 20 }
+      ],
+      "autoNextId": "node_phase_one_end"
+    },
+    {
+      "id": "node_battle_result_phoenix",
+      "chapter": "第一章·龙凤初劫",
+      "phase": "dragon_phoenix_war",
+      "type": "story",
+      "title": "凤族之战",
+      "content": "你与凤族并肩作战，在战场上大显神威。\n\n然而，三族之战的惨烈超乎想象。无数生灵陨落，洪荒大地血流成河。\n\n最终，凤族虽然取得了一些胜利，但元凤也身受重伤，凤族元气大伤。",
+      "effects": [
+        { "type": "attribute_change", "target": "daohang", "value": 5 },
+        { "type": "relationship_change", "target": "yuan_feng", "value": 20 }
+      ],
+      "autoNextId": "node_phase_one_end"
+    },
+    {
+      "id": "node_battle_result_qilin",
+      "chapter": "第一章·龙凤初劫",
+      "phase": "dragon_phoenix_war",
+      "type": "story",
+      "title": "麒麟之战",
+      "content": "你与麒麟族并肩作战，在战场上大显神威。\n\n然而，三族之战的惨烈超乎想象。无数生灵陨落，洪荒大地血流成河。\n\n最终，麒麟族损失最为惨重，几乎灭绝。始麒麟陨落，麒麟族退隐中央。",
+      "effects": [
+        { "type": "attribute_change", "target": "daohang", "value": 5 },
+        { "type": "relationship_change", "target": "shi_qi_lin", "value": 20 }
+      ],
+      "autoNextId": "node_phase_one_end"
+    },
+    {
+      "id": "node_rescue_civilians",
+      "chapter": "第一章·龙凤初劫",
+      "phase": "dragon_phoenix_war",
+      "type": "story",
+      "title": "救助生灵",
+      "content": "你选择救助无辜的生灵，而非参与战争。\n\n在战火纷飞的洪荒大地上，你四处奔走，救下了无数生灵。虽然你无法阻止战争，但你的善举被许多人铭记。\n\n「道友大德，吾等铭记于心。」被救的生灵们感激地说道。",
+      "effects": [
+        { "type": "attribute_change", "target": "qiyun", "value": 20 },
+        { "type": "attribute_change", "target": "shengwang", "value": 20 },
+        { "type": "set_flag", "target": "flag_rescued_civilians", "value": true }
+      ],
+      "autoNextId": "node_phase_one_end"
+    },
+    {
+      "id": "node_wait_out_war",
+      "chapter": "第一章·龙凤初劫",
+      "phase": "dragon_phoenix_war",
+      "type": "story",
+      "title": "静观其变",
+      "content": "你选择退守洞府，静观其变。\n\n战争持续了数百年，三族都损失惨重。你虽然避开了战火，但也错过了许多机会。\n\n当你再次出关时，三族已经元气大伤，而洪荒的格局也发生了巨大的变化……",
+      "effects": [
+        { "type": "attribute_change", "target": "daohang", "value": 15 },
+        { "type": "attribute_change", "target": "shengwang", "value": -10 },
+        { "type": "set_flag", "target": "flag_waited_out_war", "value": true }
+      ],
+      "autoNextId": "node_phase_one_end"
+    },
+    {
+      "id": "node_escape_success",
+      "chapter": "第一章·龙凤初劫",
+      "phase": "dragon_phoenix_war",
+      "type": "story",
+      "title": "惊险逃脱",
+      "content": "你施展全力遁术，化作一道流光逃离须弥山。\n\n身后传来罗睺冰冷的声音：「有趣……洪荒中竟有能察觉吾存在之人。罢了，且让你多活些时日。」\n\n你心有余悸，但也获得了重要的情报。罗睺的存在，以及他在暗中挑拨三族的阴谋，必须告知其他人。",
+      "effects": [
+        { "type": "attribute_change", "target": "qiyun", "value": 5 }
+      ],
+      "autoNextId": "node_three_clans_tension"
+    },
+    {
+      "id": "node_luohuo_confrontation",
+      "chapter": "第一章·龙凤初劫",
+      "phase": "dragon_phoenix_war",
+      "type": "battle",
+      "title": "道魔对峙",
+      "content": "你与罗睺对峙，感受到他身上恐怖的魔气。\n\n「哦？区区先天神魔，竟敢主动找上吾？」罗睺饶有兴致地看着你，「你是想死，还是想活？」\n\n他的眼中闪烁着危险的光芒，杀意若隐若现。",
+      "choices": [
+        {
+          "id": "choice_fight_luohuo",
+          "text": "与罗睺一战",
+          "description": "九死一生",
+          "conditions": [
+            { "type": "attribute", "target": "daohang", "operator": ">=", "value": 90 }
+          ],
+          "effects": [
+            { "type": "attribute_change", "target": "qiyun", "value": -20 },
+            { "type": "attribute_change", "target": "shengwang", "value": 30 }
+          ],
+          "probability": { "base": 0.3, "modifiedBy": "daohang" },
+          "nextNodeId": "node_luohuo_battle"
+        },
+        {
+          "id": "choice_negotiate_luohuo",
+          "text": "尝试与罗睺谈判",
+          "description": "与虎谋皮",
+          "conditions": [
+            { "type": "attribute", "target": "xinxing", "operator": "<=", "value": 60 }
+          ],
+          "effects": [
+            { "type": "relationship_change", "target": "luohuo", "value": 10 },
+            { "type": "relationship_change", "target": "hongjun", "value": -10 }
+          ],
+          "nextNodeId": "node_luohuo_deal"
+        },
+        {
+          "id": "choice_stall_luohuo",
+          "text": "拖延时间，等待援军",
+          "description": "鸿钧可能察觉",
+          "effects": [
+            { "type": "set_flag", "target": "flag_stalled_luohuo", "value": true }
+          ],
+          "probability": { "base": 0.5, "modifiedBy": "qiyun" },
+          "nextNodeId": "node_hongjun_arrives"
+        }
+      ]
+    },
+    {
+      "id": "node_luohuo_battle",
+      "chapter": "第一章·龙凤初劫",
+      "phase": "dragon_phoenix_war",
+      "type": "battle",
+      "title": "与魔祖之战",
+      "content": "你与罗睺展开了一场惊天动地的大战！\n\n魔气与道气在空中碰撞，引发无数爆炸。你拼尽全力，但罗睺的实力远超你的想象。\n\n最终，你身受重伤，但也让罗睺付出了一些代价。\n\n「哼，有些意思。」罗睺冷冷地看着你，「吾会记住你的。」\n\n他放过了你，转身离去。",
+      "effects": [
+        { "type": "attribute_change", "target": "daohang", "value": 20 },
+        { "type": "attribute_change", "target": "qiyun", "value": -15 },
+        { "type": "attribute_change", "target": "shengwang", "value": 30 },
+        { "type": "set_flag", "target": "flag_fought_luohuo", "value": true }
+      ],
+      "autoNextId": "node_phase_one_end"
+    },
+    {
+      "id": "node_luohuo_deal",
+      "chapter": "第一章·龙凤初劫",
+      "phase": "dragon_phoenix_war",
+      "type": "story",
+      "title": "与魔交易",
+      "content": "你选择与罗睺谈判。\n\n「谈判？」罗睺冷笑，「吾不需要谈判。但吾可以给你一个机会——在三族之战中，为吾收集足够的怨气，吾便饶你一命。」\n\n你知道这是一个危险的交易，但为了生存，你不得不答应。\n\n「很好。」罗睺满意地点头，「吾会盯着你的。」",
+      "effects": [
+        { "type": "relationship_change", "target": "luohuo", "value": 30 },
+        { "type": "relationship_change", "target": "hongjun", "value": -20 },
+        { "type": "set_flag", "target": "flag_made_deal_with_luohuo", "value": true }
+      ],
+      "autoNextId": "node_phase_one_end"
+    },
+    {
+      "id": "node_mediation_attempt",
+      "chapter": "第一章·龙凤初劫",
+      "phase": "dragon_phoenix_war",
+      "type": "story",
+      "title": "徒劳的努力",
+      "content": "你召集三族代表，试图调解矛盾。\n\n然而，积怨已深，仇恨蒙蔽了理智。龙族代表指责凤族纵火烧海，凤族代表控诉龙族霸占水源，麒麟族则声称被双方欺压。\n\n你的调解失败了。三族之间的战争，已经无法避免。\n\n但你的努力并非完全白费——至少，一些清醒的生灵记住了你的善意。",
+      "effects": [
+        { "type": "attribute_change", "target": "shengwang", "value": 15 },
+        { "type": "attribute_change", "target": "xinxing", "value": 10 },
+        { "type": "set_flag", "target": "flag_mediation_failed", "value": true }
+      ],
+      "autoNextId": "node_three_clans_war_begins"
+    },
+    {
+      "id": "node_hongjun_arrives",
+      "chapter": "第一章·龙凤初劫",
+      "phase": "dragon_phoenix_war",
+      "type": "story",
+      "title": "道祖降临",
+      "content": "就在你快要支撑不住时，一道金光从天而降。\n\n鸿钧道人出现在你身前，与罗睺对峙。\n\n「罗睺，你太急了。」鸿钧平静地说。\n\n「哼，鸿钧，你吾之道，终有一战。今日不过是试探。」罗睺冷笑，身影渐渐消散。\n\n鸿钧转身看向你：「你做得很好。此因果，吾记下了。」",
+      "effects": [
+        { "type": "relationship_change", "target": "hongjun", "value": 30 },
+        { "type": "attribute_change", "target": "qiyun", "value": 15 },
+        { "type": "add_item", "target": "item_hongjun_protection" }
+      ],
+      "autoNextId": "node_phase_one_end"
+    },
+    {
+      "id": "node_phase_one_end",
+      "chapter": "第一章·龙凤初劫",
+      "phase": "dragon_phoenix_war",
+      "type": "milestone",
+      "title": "龙凤初劫终",
+      "milestone": "milestone_three_clan_war_end",
+      "content": "三族之战终于落下帷幕。\n\n龙族退守四海，元气大伤；凤族隐居不死火山，凤族凋零；麒麟族几乎灭绝，退隐中央。\n\n三族的霸主时代结束了，但洪荒的纷争并未停止。\n\n西方须弥山上，罗睺的身影若隐若现。而鸿钧道人也在暗中积蓄力量，准备与魔祖的最终决战。\n\n你站在洪荒大地上，望着满目疮痍的世界，心中思绪万千。\n\n「这只是开始……」你喃喃自语，「更大的风暴，还在后面。」",
+      "effects": [
+        { "type": "set_flag", "target": "flag_phase_one_complete", "value": true }
+      ],
+      "choices": [
+        {
+          "id": "choice_follow_hongjun",
+          "text": "追随鸿钧，准备对抗罗睺",
+          "description": "道魔之战即将来临",
+          "effects": [
+            { "type": "relationship_change", "target": "hongjun", "value": 10 }
+          ],
+          "nextNodeId": "node_ending_phase_one_hongjun"
+        },
+        {
+          "id": "choice_continue_solo",
+          "text": "继续独自修炼",
+          "description": "提升自身实力",
+          "effects": [
+            { "type": "attribute_change", "target": "daohang", "value": 10 }
+          ],
+          "nextNodeId": "node_ending_phase_one_solo"
+        },
+        {
+          "id": "choice_seek_power",
+          "text": "趁乱扩张势力",
+          "description": "乱世出英雄",
+          "conditions": [
+            { "type": "attribute", "target": "shengwang", "operator": ">=", "value": 60 }
+          ],
+          "effects": [
+            { "type": "attribute_change", "target": "shengwang", "value": 20 },
+            { "type": "attribute_change", "target": "xinxing", "value": -10 }
+          ],
+          "nextNodeId": "node_ending_phase_one_power"
+        }
+      ]
+    },
+    {
+      "id": "node_ending_phase_one_hongjun",
+      "chapter": "第一章·龙凤初劫",
+      "phase": "dragon_phoenix_war",
+      "type": "ending",
+      "title": "道门之路",
+      "content": "你选择追随鸿钧道人，准备对抗魔祖罗睺。\n\n「善。」鸿钧点头，「道魔之战，非一人之力可成。汝既有此心，吾便收汝为记名弟子。」\n\n你拜入鸿钧门下，开始了新的修行之路。龙凤初劫虽然结束，但更大的挑战还在前方——罗睺的阴谋，以及即将到来的道魔决战……",
+      "effects": [
+        { "type": "relationship_change", "target": "hongjun", "value": 30 },
+        { "type": "set_flag", "target": "flag_hongjun_disciple", "value": true }
+      ],
+      "milestone": "milestone_phase_one_end",
+      "endingId": "ending_phase_one_hongjun",
+      "nextChapterId": "chapter_luohuo_fall"
+    },
+    {
+      "id": "node_ending_phase_one_solo",
+      "chapter": "第一章·龙凤初劫",
+      "phase": "dragon_phoenix_war",
+      "type": "ending",
+      "title": "独行之道",
+      "content": "你选择继续独自修炼，不依附任何势力。\n\n龙凤初劫让你看清了洪荒的残酷，也让你明白了一个道理——只有自身强大，才能在这乱世中立足。\n\n你寻得一处灵气充沛之地，开始了漫长的闭关修炼。外面的世界风云变幻，而你，正在积蓄力量，等待时机……",
+      "effects": [
+        { "type": "attribute_change", "target": "daohang", "value": 20 },
+        { "type": "set_flag", "target": "flag_solo_path", "value": true }
+      ],
+      "milestone": "milestone_phase_one_end",
+      "endingId": "ending_phase_one_solo",
+      "nextChapterId": "chapter_luohuo_fall"
+    },
+    {
+      "id": "node_ending_phase_one_power",
+      "chapter": "第一章·龙凤初劫",
+      "phase": "dragon_phoenix_war",
+      "type": "ending",
+      "title": "野心之路",
+      "content": "你选择趁乱扩张势力，在这乱世中建立自己的根基。\n\n三族元气大伤，正是崛起的好时机。你招揽了一批散修，在洪荒中建立了一方势力。\n\n虽然你的行为引起了一些非议，但你不在乎。在这弱肉强食的洪荒，只有强者才能生存。\n\n「这只是开始……」你望着远方，眼中闪烁着野心的光芒。",
+      "effects": [
+        { "type": "attribute_change", "target": "shengwang", "value": 30 },
+        { "type": "attribute_change", "target": "xinxing", "value": -15 },
+        { "type": "set_flag", "target": "flag_power_path", "value": true }
+      ],
+      "milestone": "milestone_phase_one_end",
+      "endingId": "ending_phase_one_power",
+      "nextChapterId": "chapter_luohuo_fall"
+    }
+  ]
+}

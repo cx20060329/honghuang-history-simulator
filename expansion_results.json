@@ -1,0 +1,90 @@
+[
+  {
+    "id": "node_phase3_first_lecture_pre",
+    "title": "紫霄宫开，众生齐聚",
+    "oldLength": 94,
+    "newLength": 452,
+    "minLength": 300,
+    "passed": true
+  },
+  {
+    "id": "node_phase3_pu_tuan_struggle",
+    "title": "蒲团之争",
+    "oldLength": 115,
+    "newLength": 608,
+    "minLength": 400,
+    "passed": true
+  },
+  {
+    "id": "node_phase3_first_lecture_content",
+    "title": "鸿钧开讲",
+    "oldLength": 88,
+    "newLength": 466,
+    "minLength": 300,
+    "passed": true
+  },
+  {
+    "id": "node_phase3_dijun_tian_qi",
+    "title": "帝俊启奏",
+    "oldLength": 86,
+    "newLength": 432,
+    "minLength": 300,
+    "passed": true
+  },
+  {
+    "id": "node_phase3_wu_zu_first_hear",
+    "title": "祖巫听道",
+    "oldLength": 83,
+    "newLength": 462,
+    "minLength": 300,
+    "passed": true
+  },
+  {
+    "id": "node_phase3_houtu_enlighten",
+    "title": "后土悟道",
+    "oldLength": 79,
+    "newLength": 514,
+    "minLength": 400,
+    "passed": true
+  },
+  {
+    "id": "node_phase3_six_ears",
+    "title": "六耳猕猴",
+    "oldLength": 82,
+    "newLength": 374,
+    "minLength": 250,
+    "passed": true
+  },
+  {
+    "id": "node_phase3_fen_bao_yan",
+    "title": "分宝岩分宝",
+    "oldLength": 77,
+    "newLength": 505,
+    "minLength": 400,
+    "passed": true
+  },
+  {
+    "id": "node_phase3_buzhou_gourd",
+    "title": "不周山葫芦",
+    "oldLength": 80,
+    "newLength": 660,
+    "minLength": 500,
+    "passed": true
+  },
+  {
+    "id": "node_phase3_hong_meng_zi_qi",
+    "title": "鸿蒙紫气",
+    "oldLength": 81,
+    "newLength": 453,
+    "minLength": 300,
+    "passed": true
+  },
+  {
+    "id": "node_phase3_he_dao",
+    "title": "鸿钧合道",
+    "oldLength": 83,
+    "newLength": 476,
+    "minLength": 400,
+    "passed": true
+  }
+]

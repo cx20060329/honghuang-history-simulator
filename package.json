@@ -1,0 +1,15 @@
+{
+  "name": "hh",
+  "version": "1.0.0",
+  "description": "洪荒神话文字游戏",
+  "main": "game_engine.js",
+  "scripts": {
+    "test": "jest --verbose"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "jest": "^30.4.1"
+  }
+}
