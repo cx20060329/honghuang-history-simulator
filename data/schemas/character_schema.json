@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://honghuang-simulator.game/schemas/character_schema.json",
+  "title": "角色数据结构",
+  "description": "可玩角色和 NPC 的完整数据定义。兼容 Godot Resource 导出。",
+  "$defs": {
+    "Character": {
+      "type": "object",
+      "required": ["id", "name", "title", "faction", "attributes", "background"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "角色唯一标识符",
+          "pattern": "^[a-z_]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "角色显示名（中文）"
+        },
+        "title": {
+          "type": "string",
+          "description": "角色称号"
+        },
+        "faction": {
+          "type": "string",
+          "description": "所属势力 ID",
+          "enum": ["yao", "daomen", "wu", "neutral"]
+        },
+        "attributes": {
+          "$ref": "#/$defs/AttributeSet"
+        },
+        "startingItems": {
+          "type": "array",
+          "description": "初始物品 ID 列表",
+          "items": {"type": "string"}
+        },
+        "startingRelationships": {
+          "type": "array",
+          "description": "初始关系列表",
+          "items": {"$ref": "#/$defs/InitialRelationship"}
+        },
+        "skills": {
+          "type": "array",
+          "description": "技能 ID 列表",
+          "items": {"type": "string"}
+        },
+        "background": {
+          "type": "string",
+          "description": "角色背景故事（100-200字）"
+        },
+        "specialAbility": {
+          "$ref": "#/$defs/SpecialAbility"
+        },
+        "exclusiveNodes": {
+          "type": "array",
+          "description": "角色专属剧情节点 ID 列表",
+          "items": {"type": "string"}
+        },
+        "endings": {
+          "type": "object",
+          "description": "角色专属结局定义 (endingId → {nodeId, description})",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["nodeId", "description"],
+            "properties": {
+              "nodeId": {"type": "string"},
+              "description": {"type": "string"}
+            }
+          }
+        },
+        "dialogueStyle": {
+          "$ref": "#/$defs/DialogueStyle"
+        },
+        "visual": {
+          "$ref": "#/$defs/CharacterVisual"
+        }
+      }
+    },
+    "AttributeSet": {
+      "type": "object",
+      "description": "五大属性配置",
+      "required": ["genjiao", "qiyun", "daohang", "shengwang", "xinxing"],
+      "properties": {
+        "genjiao": {"$ref": "#/$defs/AttributeConfig"},
+        "qiyun": {"$ref": "#/$defs/AttributeConfig"},
+        "daohang": {"$ref": "#/$defs/AttributeConfig"},
+        "shengwang": {"$ref": "#/$defs/AttributeConfig"},
+        "xinxing": {"$ref": "#/$defs/AttributeConfig"}
+      }
+    },
+    "AttributeConfig": {
+      "type": "object",
+      "required": ["min", "max", "default"],
+      "properties": {
+        "min": {"type": "integer", "minimum": 0, "maximum": 100},
+        "max": {"type": "integer", "minimum": 0, "maximum": 100},
+        "default": {"type": "integer", "minimum": 0, "maximum": 100}
+      }
+    },
+    "InitialRelationship": {
+      "type": "object",
+      "required": ["characterId", "value"],
+      "properties": {
+        "characterId": {"type": "string"},
+        "value": {"type": "integer", "minimum": -100, "maximum": 100},
+        "tags": {
+          "type": "array",
+          "description": "关系标签（如：挚友、兄弟、道侣、同门）",
+          "items": {"type": "string"}
+        }
+      }
+    },
+    "SpecialAbility": {
+      "type": "object",
+      "required": ["name", "description", "trigger", "effect"],
+      "properties": {
+        "name": {"type": "string"},
+        "description": {"type": "string"},
+        "trigger": {
+          "type": "string",
+          "enum": ["battle_start", "low_hp", "death_prevent", "cultivation", "dialogue", "always"]
+        },
+        "effect": {"type": "string"},
+        "cooldown": {"type": "integer", "description": "冷却回合数", "default": 0}
+      }
+    },
+    "DialogueStyle": {
+      "type": "object",
+      "description": "角色对话风格定义",
+      "properties": {
+        "tone": {
+          "type": "string",
+          "enum": ["威严", "温和", "癫狂", "神秘", "慈悲", "洒脱", "冷漠", "热情"]
+        },
+        "speechPatterns": {
+          "type": "array",
+          "description": "常用语气词/句式",
+          "items": {"type": "string"}
+        },
+        "vocabularyNotes": {
+          "type": "string",
+          "description": "用词注意事项"
+        }
+      }
+    },
+    "CharacterVisual": {
+      "type": "object",
+      "description": "角色视觉表现定义（2D + 3D 兼容）",
+      "properties": {
+        "portrait_2d": {"type": "string", "description": "2D 立绘路径"},
+        "avatar_2d": {"type": "string", "description": "2D 头像路径"},
+        "model_3d": {"type": "string", "description": "3D 模型路径（未来使用）"},
+        "color_theme": {"type": "string", "description": "角色主题色 hex"},
+        "animation_set": {"type": "string", "description": "动画集 ID"}
+      }
+    }
+  }
+}

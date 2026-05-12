@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://honghuang-simulator.game/schemas/faction_schema.json",
+  "title": "势力系统 Schema",
+  "description": "势力/阵营的完整数据定义。控制玩家加入、势力关系、势力战争。",
+  "$defs": {
+    "Faction": {
+      "type": "object",
+      "required": ["id", "name", "type", "philosophy", "advantages", "joinConditions"],
+      "properties": {
+        "id": {"type": "string"},
+        "name": {"type": "string"},
+        "type": {
+          "type": "string",
+          "enum": ["major", "minor", "hidden", "extinct"]
+        },
+        "philosophy": {"type": "string", "description": "势力理念"},
+        "leader": {"type": "string", "description": "势力领袖角色 ID"},
+        "coreMembers": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "核心成员角色 ID"
+        },
+        "territory": {
+          "$ref": "#/$defs/Territory"
+        },
+        "advantages": {
+          "$ref": "#/$defs/FactionAdvantages"
+        },
+        "obligations": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "加入势力的义务/限制"
+        },
+        "joinConditions": {
+          "type": "array",
+          "items": {"$ref": "game_data_schema.json#/$defs/Condition"},
+          "description": "加入势力的条件"
+        },
+        "relationsMatrix": {
+          "type": "object",
+          "description": "与其他势力的初始关系",
+          "additionalProperties": {"type": "integer", "minimum": -100, "maximum": 100}
+        },
+        "perks": {
+          "$ref": "#/$defs/FactionPerks"
+        },
+        "ranks": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/FactionRank"},
+          "description": "势力内的等级"
+        }
+      }
+    },
+    "Territory": {
+      "type": "object",
+      "properties": {
+        "name": {"type": "string"},
+        "description": {"type": "string"},
+        "mapLocation": {
+          "type": "array",
+          "items": {"type": "number"},
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "3D 坐标 [x, y, z]"
+        },
+        "connectedLocations": {
+          "type": "array",
+          "items": {"type": "string"}
+        }
+      }
+    },
+    "FactionAdvantages": {
+      "type": "object",
+      "properties": {
+        "attributeBonus": {
+          "type": "object",
+          "description": "属性加成",
+          "additionalProperties": {"type": "integer"}
+        },
+        "combatBonus": {
+          "type": "object",
+          "description": "战斗加成",
+          "properties": {
+            "damageMultiplier": {"type": "number", "default": 1.0},
+            "defenseMultiplier": {"type": "number", "default": 1.0},
+            "hpMultiplier": {"type": "number", "default": 1.0}
+          }
+        },
+        "cultivationBonus": {
+          "type": "number",
+          "description": "修炼效率倍率",
+          "default": 1.0
+        },
+        "specialSkill": {"type": "string", "description": "势力专属技能 ID"}
+      }
+    },
+    "FactionPerks": {
+      "type": "object",
+      "properties": {
+        "buffOnJoin": {"type": "string", "description": "加入时获得的 Buff ID"},
+        "itemsOnJoin": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "exclusiveQuests": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "exclusiveNodes": {
+          "type": "array",
+          "items": {"type": "string"}
+        }
+      }
+    },
+    "FactionRank": {
+      "type": "object",
+      "required": ["id", "name", "requiredReputation"],
+      "properties": {
+        "id": {"type": "string"},
+        "name": {"type": "string"},
+        "requiredReputation": {"type": "integer", "minimum": 0, "maximum": 100},
+        "perks": {"$ref": "#/$defs/FactionPerks"},
+        "canRecruit": {"type": "boolean", "default": false}
+      }
+    }
+  }
+}

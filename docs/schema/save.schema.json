@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://honghuang-simulator.game/schema/save.schema.json",
+  "title": "洪荒历史模拟器 — 存档 Schema",
+  "description": "游戏存档的完整数据结构。支持 JSON 文件存储（Web/CLI）和 Godot ConfigFile 加密存储。跨版本兼容。",
+  "type": "object",
+  "required": ["meta", "playerState", "worldSnapshot", "history"],
+  "properties": {
+    "meta": {"$ref": "#/$defs/SaveMeta"},
+    "playerState": {"$ref": "#/$defs/PlayerState"},
+    "worldSnapshot": {"$ref": "#/$defs/WorldSnapshot"},
+    "history": {"$ref": "#/$defs/GameHistory"},
+    "checksum": {
+      "type": "string",
+      "description": "存档完整性校验（MD5/SHA256）"
+    }
+  },
+  "$defs": {
+    "SaveMeta": {
+      "type": "object",
+      "required": ["version", "slotId", "savedAt", "playTime"],
+      "properties": {
+        "version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+        "slotId": {"type": "integer", "minimum": 1, "maximum": 99},
+        "savedAt": {"type": "string", "format": "date-time"},
+        "playTime": {"type": "integer", "description": "游戏时长（秒）"},
+        "playTimeFormatted": {"type": "string", "description": "格式化的时长 'Xh Ym Zs'"},
+        "characterId": {"type": "string"},
+        "characterName": {"type": "string"},
+        "currentNodeId": {"type": "string"},
+        "currentChapter": {"type": "integer"},
+        "currentPhase": {"type": "string"},
+        "nodeCount": {"type": "integer", "description": "已走过的节点总数"},
+        "achievementsUnlocked": {"type": "integer", "description": "已解锁成就数"},
+        "isDead": {"type": "boolean"},
+        "isComplete": {"type": "boolean"},
+        "saveName": {"type": "string", "description": "玩家自定义存档名"},
+        "thumbnail": {"type": "string", "description": "存档缩略图(base64)"},
+        "gameVersion": {"type": "string"},
+        "platform": {"type": "string", "enum": ["web", "cli", "godot", "android"]}
+      }
+    },
+    "PlayerState": {
+      "type": "object",
+      "required": ["characterId", "attributes", "currentNodeId"],
+      "properties": {
+        "characterId": {"type": "string"},
+        "attributes": {
+          "type": "object",
+          "required": ["genjiao", "qiyun", "daohang", "shengwang", "xinxing"],
+          "properties": {
+            "genjiao": {"type": "integer", "minimum": 0, "maximum": 100},
+            "qiyun": {"type": "integer", "minimum": 0, "maximum": 100},
+            "daohang": {"type": "integer", "minimum": 0, "maximum": 100},
+            "shengwang": {"type": "integer", "minimum": 0, "maximum": 100},
+            "xinxing": {"type": "integer", "minimum": 0, "maximum": 100}
+          }
+        },
+        "currentNodeId": {"type": "string"},
+        "items": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "持有物品ID列表"
+        },
+        "equipment": {
+          "type": "object",
+          "description": "装备栏（未来扩展）",
+          "properties": {
+            "weapon": {"type": "string"},
+            "armor": {"type": "string"},
+            "accessory": {"type": "string"},
+            "artifact": {"type": "string"}
+          }
+        },
+        "relationships": {
+          "type": "object",
+          "additionalProperties": {"type": "integer", "minimum": -100, "maximum": 100}
+        },
+        "flags": {"type": "object", "additionalProperties": true},
+        "buffs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {"type": "string"},
+              "duration": {"type": "integer"},
+              "name": {"type": "string"},
+              "attribute": {"type": "string"},
+              "value": {"type": "integer"},
+              "isDebuff": {"type": "boolean"}
+            }
+          }
+        },
+        "skills": {"type": "array", "items": {"type": "string"}},
+        "achievements": {"type": "array", "items": {"type": "string"}},
+        "cultivationCount": {"type": "integer", "default": 0},
+        "cultivationCooldown": {"type": "integer", "default": 0},
+        "combatStats": {
+          "type": "object",
+          "description": "战斗统计",
+          "properties": {
+            "battlesWon": {"type": "integer", "default": 0},
+            "battlesLost": {"type": "integer", "default": 0},
+            "battlesFled": {"type": "integer", "default": 0},
+            "totalDamageDealt": {"type": "integer", "default": 0},
+            "totalDamageTaken": {"type": "integer", "default": 0}
+          }
+        },
+        "isDead": {"type": "boolean", "default": false},
+        "deathReason": {"type": "string"},
+        "gameComplete": {"type": "boolean", "default": false},
+        "endingType": {"type": "string"},
+        "newGamePlusCount": {"type": "integer", "default": 0}
+      }
+    },
+    "WorldSnapshot": {
+      "type": "object",
+      "description": "世界状态快照",
+      "properties": {
+        "worldVariables": {"type": "object", "additionalProperties": true},
+        "factionStates": {"type": "object", "additionalProperties": true},
+        "globalFlags": {"type": "object", "additionalProperties": {"type": "boolean"}},
+        "activeQuests": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "questId": {"type": "string"},
+              "currentStage": {"type": "integer"},
+              "stageProgress": {"type": "integer"}
+            }
+          }
+        },
+        "completedQuests": {"type": "array", "items": {"type": "string"}},
+        "failedQuests": {"type": "array", "items": {"type": "string"}},
+        "defeatedEnemies": {"type": "array", "items": {"type": "string"}},
+        "visitedLocations": {"type": "array", "items": {"type": "string"}},
+        "triggeredEvents": {"type": "array", "items": {"type": "string"}},
+        "timeline": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "eventId": {"type": "string"},
+              "timestamp": {"type": "integer"},
+              "chapter": {"type": "integer"}
+            }
+          }
+        }
+      }
+    },
+    "GameHistory": {
+      "type": "object",
+      "description": "游戏历史记录（用于回溯和统计）",
+      "properties": {
+        "nodesVisited": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "访问过的节点ID序列"
+        },
+        "choicesMade": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "nodeId": {"type": "string"},
+              "choiceId": {"type": "string"},
+              "timestamp": {"type": "integer"}
+            }
+          }
+        },
+        "attributeHistory": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "nodeId": {"type": "string"},
+              "attributes": {"type": "object"}
+            }
+          }
+        },
+        "deaths": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "nodeId": {"type": "string"},
+              "reason": {"type": "string"}
+            }
+          }
+        }
+      }
+    }
+  }
+}

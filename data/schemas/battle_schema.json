@@ -1,0 +1,215 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://honghuang-simulator.game/schemas/battle_schema.json",
+  "title": "战斗系统 Schema",
+  "description": "回合制战斗系统的完整数据定义。兼容 2D 和未来 3D 战斗。",
+  "$defs": {
+    "Battle": {
+      "type": "object",
+      "required": ["id", "enemies", "rewards"],
+      "properties": {
+        "id": {"type": "string"},
+        "name": {"type": "string"},
+        "type": {
+          "type": "string",
+          "enum": ["normal", "elite", "boss", "story", "pvp_placeholder"]
+        },
+        "enemies": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/BattleEnemyInstance"},
+          "minItems": 1,
+          "maxItems": 5
+        },
+        "formation": {"$ref": "#/$defs/Formation"},
+        "rewards": {"$ref": "#/$defs/BattleRewards"},
+        "escapeChance": {"type": "number", "minimum": 0, "maximum": 1, "default": 0.5},
+        "maxTurns": {"type": "integer", "default": 50},
+        "background": {"type": "string", "description": "战斗背景 ID"},
+        "bgm": {"type": "string"},
+        "dialogueIntro": {"type": "string"},
+        "dialogueOutro": {"type": "string"}
+      }
+    },
+    "BattleEnemyInstance": {
+      "type": "object",
+      "required": ["enemyId", "level"],
+      "properties": {
+        "enemyId": {"type": "string"},
+        "level": {"type": "integer", "minimum": 1, "maximum": 100},
+        "position_2d": {
+          "type": "array",
+          "items": {"type": "number"},
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "2D 战场位置 [x, y]"
+        },
+        "position_3d": {
+          "type": "array",
+          "items": {"type": "number"},
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "3D 战场位置 [x, y, z]（未来使用）"
+        },
+        "aiBehavior": {
+          "type": "string",
+          "enum": ["aggressive", "defensive", "balanced", "support", "berserk", "tactical"]
+        }
+      }
+    },
+    "Enemy": {
+      "type": "object",
+      "required": ["id", "name", "baseAttributes"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^enemy_"},
+        "name": {"type": "string"},
+        "type": {"type": "string", "enum": ["demon", "beast", "divine", "undead", "elemental", "human"]},
+        "baseAttributes": {
+          "$ref": "#/$defs/BattleAttributes"
+        },
+        "skills": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "敌人技能 ID 列表"
+        },
+        "loot": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/LootEntry"}
+        },
+        "visual_2d": {"type": "string", "description": "2D 精灵路径"},
+        "visual_3d": {"type": "string", "description": "3D 模型路径（未来使用）"},
+        "animations": {"type": "object", "additionalProperties": {"type": "string"}},
+        "resistances": {"$ref": "#/$defs/ElementResistances"},
+        "faction": {"type": "string"}
+      }
+    },
+    "BattleAttributes": {
+      "type": "object",
+      "required": ["hp", "attack", "defense", "speed"],
+      "properties": {
+        "hp": {"type": "integer", "minimum": 1},
+        "attack": {"type": "integer", "minimum": 0},
+        "defense": {"type": "integer", "minimum": 0},
+        "speed": {"type": "integer", "minimum": 0},
+        "critRate": {"type": "integer", "minimum": 0, "maximum": 100, "default": 5},
+        "critDamage": {"type": "number", "default": 1.5},
+        "daoPower": {"type": "integer", "minimum": 0, "default": 0, "description": "道法强度"}
+      }
+    },
+    "Skill": {
+      "type": "object",
+      "required": ["id", "name", "type", "multiplier"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^skill_"},
+        "name": {"type": "string"},
+        "type": {
+          "type": "string",
+          "enum": ["attack", "defense", "heal", "buff", "debuff", "aoe", "ultimate", "sacrifice"]
+        },
+        "multiplier": {"type": "number", "minimum": 0.1},
+        "cooldown": {"type": "integer", "default": 0},
+        "cost": {
+          "type": "object",
+          "properties": {
+            "daohang": {"type": "integer"},
+            "hp": {"type": "integer"},
+            "qiyun": {"type": "integer"}
+          }
+        },
+        "effects": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/SkillEffect"}
+        },
+        "element": {
+          "type": "string",
+          "enum": ["fire", "water", "wood", "metal", "earth", "yin", "yang", "chaos", "none"]
+        },
+        "targetType": {
+          "type": "string",
+          "enum": ["single_enemy", "all_enemies", "self", "single_ally", "all_allies", "all"]
+        },
+        "description": {"type": "string"},
+        "animation_2d": {"type": "string"},
+        "animation_3d": {"type": "string"},
+        "sfx": {"type": "string"}
+      }
+    },
+    "SkillEffect": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["damage", "heal", "buff", "debuff", "dot", "hot", "stun", "cleanse", "shield", "reflect", "drain"]
+        },
+        "value": {"type": "number"},
+        "duration": {"type": "integer"},
+        "attribute": {"type": "string"},
+        "chance": {"type": "number", "minimum": 0, "maximum": 1, "default": 1}
+      }
+    },
+    "Formation": {
+      "type": "object",
+      "required": ["id", "name"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^formation_"},
+        "name": {"type": "string"},
+        "type": {"type": "string", "enum": ["offensive", "defensive", "balanced", "special"]},
+        "slots": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "position_2d": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+              "position_3d": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+              "role": {"type": "string", "enum": ["front", "mid", "back", "support", "any"]},
+              "bonus": {"type": "object", "additionalProperties": {"type": "number"}}
+            }
+          }
+        },
+        "formationBonus": {
+          "type": "object",
+          "description": "全队阵法加成",
+          "additionalProperties": {"type": "number"}
+        }
+      }
+    },
+    "BattleRewards": {
+      "type": "object",
+      "properties": {
+        "daohang": {"type": "integer", "default": 0},
+        "qiyun": {"type": "integer", "default": 0},
+        "shengwang": {"type": "integer", "default": 0},
+        "items": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/LootEntry"}
+        },
+        "flags": {
+          "type": "array",
+          "items": {"type": "string"}
+        }
+      }
+    },
+    "LootEntry": {
+      "type": "object",
+      "required": ["item", "dropRate"],
+      "properties": {
+        "item": {"type": "string"},
+        "dropRate": {"type": "number", "minimum": 0, "maximum": 1},
+        "quantity": {"type": "integer", "default": 1}
+      }
+    },
+    "ElementResistances": {
+      "type": "object",
+      "properties": {
+        "fire": {"type": "number", "default": 0},
+        "water": {"type": "number", "default": 0},
+        "wood": {"type": "number", "default": 0},
+        "metal": {"type": "number", "default": 0},
+        "earth": {"type": "number", "default": 0},
+        "yin": {"type": "number", "default": 0},
+        "yang": {"type": "number", "default": 0},
+        "chaos": {"type": "number", "default": 0}
+      }
+    }
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://honghuang-simulator.game/schema/quest.schema.json",
+  "title": "洪荒历史模拟器 — 任务 Schema",
+  "description": "任务/任务链的完整数据定义。支持主线、支线、隐藏、角色专属、动态生成任务。",
+  "type": "object",
+  "required": ["id", "category", "title", "stages", "rewards"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^quest_"},
+    "category": {
+      "type": "string",
+      "enum": ["main", "side", "hidden", "character", "dynamic", "faction"],
+      "description": "任务类别"
+    },
+    "chapter": {"type": "integer", "minimum": 1, "maximum": 5},
+    "title": {"type": "string", "maxLength": 30},
+    "description": {"type": "string", "maxLength": 200},
+    "giver": {
+      "type": "string",
+      "description": "任务给予者: 'auto'=自动, 'system'=系统, 或角色ID"
+    },
+    "prerequisites": {"$ref": "#/$defs/QuestPrerequisites"},
+    "stages": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/QuestStage"},
+      "minItems": 1,
+      "maxItems": 10
+    },
+    "rewards": {"$ref": "#/$defs/QuestRewards"},
+    "failureConditions": {
+      "type": "array",
+      "items": {"$ref": "./common.schema.json#/$defs/Condition"},
+      "description": "任务失败的条件"
+    },
+    "failureConsequences": {
+      "type": "object",
+      "properties": {
+        "attributes": {"type": "object"},
+        "flags": {"type": "array", "items": {"type": "string"}},
+        "lockedQuests": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "timeLimit": {
+      "type": "integer",
+      "description": "任务时限（节点数），0=无限"
+    },
+    "isRepeatable": {"type": "boolean", "default": false},
+    "isHidden": {"type": "boolean", "default": false},
+    "hints": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "任务提示文本（玩家卡住时显示）"
+    },
+    "journalEntry": {
+      "type": "string",
+      "description": "任务日志中的描述文本"
+    },
+    "tags": {"type": "array", "items": {"type": "string"}}
+  },
+  "$defs": {
+    "QuestPrerequisites": {
+      "type": "object",
+      "properties": {
+        "flags": {"type": "array", "items": {"type": "string"}},
+        "completedQuests": {"type": "array", "items": {"type": "string"}},
+        "attributes": {"type": "object", "additionalProperties": {"type": "integer"}},
+        "relationships": {"type": "object", "additionalProperties": {"type": "integer"}},
+        "faction": {"type": "string"},
+        "characterSpecific": {"type": "array", "items": {"type": "string"}},
+        "chapterMin": {"type": "integer", "minimum": 1},
+        "worldState": {"type": "object", "additionalProperties": {}}
+      }
+    },
+    "QuestStage": {
+      "type": "object",
+      "required": ["id", "order", "description"],
+      "properties": {
+        "id": {"type": "string"},
+        "order": {"type": "integer", "minimum": 0},
+        "description": {"type": "string", "maxLength": 150},
+        "type": {
+          "type": "string",
+          "enum": ["reach_node", "defeat_enemy", "collect_item", "talk_to_npc",
+                   "reach_attribute", "explore_location", "make_choice", "survive_turns",
+                   "wait", "custom"]
+        },
+        "target": {"type": "string", "description": "目标ID（节点/敌人/NPC/物品/地点）"},
+        "targetCount": {"type": "integer", "default": 1},
+        "completionCondition": {"$ref": "./common.schema.json#/$defs/Condition"},
+        "onStartDialogue": {"type": "string"},
+        "onCompleteDialogue": {"type": "string"},
+        "hintText": {"type": "string"},
+        "markerLocationId": {"type": "string", "description": "任务标记在地图上的位置"}
+      }
+    },
+    "QuestRewards": {
+      "type": "object",
+      "properties": {
+        "attributes": {"type": "object", "additionalProperties": {"type": "integer"}},
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "itemId": {"type": "string"},
+              "quantity": {"type": "integer", "default": 1}
+            }
+          }
+        },
+        "relationships": {"type": "object", "additionalProperties": {"type": "integer"}},
+        "flags": {"type": "array", "items": {"type": "string"}},
+        "achievements": {"type": "array", "items": {"type": "string"}},
+        "skillUnlock": {"type": "string"},
+        "factionReputation": {"type": "integer"},
+        "unlocksQuests": {"type": "array", "items": {"type": "string"}},
+        "unlocksLocations": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  }
+}

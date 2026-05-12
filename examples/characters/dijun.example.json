@@ -1,0 +1,67 @@
+{
+  "example": "di_jun",
+  "character": {
+    "id": "dijun",
+    "name": "帝俊",
+    "title": "妖皇",
+    "faction": "yao",
+    "subfaction": "天庭",
+    "attributes": {
+      "genjiao": {"min": 80, "max": 100, "default": 95},
+      "qiyun": {"min": 60, "max": 90, "default": 75},
+      "daohang": {"min": 70, "max": 95, "default": 85},
+      "shengwang": {"min": 50, "max": 100, "default": 70},
+      "xinxing": {"min": 30, "max": 80, "default": 50}
+    },
+    "startingItems": ["item_hetuluo"],
+    "startingRelationships": [
+      {"characterId": "taiyi", "value": 95, "tags": ["挚友", "兄弟"]},
+      {"characterId": "nuwa", "value": 60, "tags": ["同门"]},
+      {"characterId": "changxi", "value": 70, "tags": ["道侣"]},
+      {"characterId": "kunpeng", "value": 50, "tags": ["同僚"]}
+    ],
+    "skills": ["skill_hetuluo_formation", "skill_sun_true_fire", "skill_golden_crow_wing"],
+    "background": "先天三足金乌化形，与东皇太一并为妖族双皇。立天庭，统御洪荒。心机深沉，志在霸业。太阳星的化身，掌控周天星斗大阵。",
+    "specialAbility": {
+      "name": "河洛大阵",
+      "description": "战斗中可召唤河洛大阵，大幅提升战力",
+      "trigger": "battle_start",
+      "effect": "战斗力×1.5，持续3回合",
+      "cooldown": 5
+    },
+    "exclusiveNodes": [
+      "node_dijun_sun_star",
+      "node_dijun_tianqing",
+      "node_dijun_sacrifice",
+      "node_dijun_heaven_court",
+      "node_dijun_ten_suns"
+    ],
+    "endings": {
+      "sacrifice": {"nodeId": "ending_dijun_sacrifice", "description": "以身祭阵，与巫族同归于尽", "endingType": "sacrifice"},
+      "dominate": {"nodeId": "ending_dijun_dominate", "description": "一统洪荒，成就妖族万世霸业", "endingType": "ruler"},
+      "exile": {"nodeId": "ending_dijun_exile", "description": "保存妖族血脉，远走星空", "endingType": "retire"}
+    },
+    "dialogueStyle": {
+      "tone": "威严",
+      "speechPatterns": ["朕", "妖族", "天庭", "岂容", "尔等"],
+      "vocabularyNotes": "多用帝王口吻，自称'朕'；提及妖族时语气骄傲",
+      "formality": "formal"
+    },
+    "visual": {
+      "portrait_2d": "assets/sprites/char_dijun_portrait.png",
+      "avatar_2d": "assets/sprites/char_dijun_avatar.png",
+      "model_3d": null,
+      "color_theme": "#d4af37",
+      "height_preset": "tall"
+    },
+    "voice": {
+      "voice_preset": "deep_authoritative",
+      "battle_cry_clip": null
+    },
+    "gameplay": {
+      "isPlayable": true,
+      "difficulty": "normal",
+      "recommendedFor": "喜欢帝王路线和战略抉择的玩家"
+    }
+  }
+}

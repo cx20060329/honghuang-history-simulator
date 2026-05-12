@@ -1,0 +1,432 @@
+{
+  "meta": {
+    "version": "1.0.0",
+    "description": "洪荒历史模拟器 — 世界状态引擎。驱动世界自动演化，响应玩家行为。",
+    "designPrinciple": "世界不是静止的——即使玩家不干预，洪荒也会按自己的规律运转。玩家的选择可以加速、延缓、或扭转某些趋势，但天道大势不可完全逆转。"
+  },
+
+  "initialState": {
+    "spiritualDensity": {
+      "name": "灵气浓度",
+      "id": "spiritual_density",
+      "min": 0, "max": 100,
+      "initial": 90,
+      "description": "天地间先天灵气的浓郁程度。越高则修炼效率越高，天材地宝越易出现。随时间自然衰减——盘古开天的灵气终究有限。"
+    },
+    "tiandaoStability": {
+      "name": "天道稳定度",
+      "id": "tiandao_stability",
+      "min": 0, "max": 100,
+      "initial": 30,
+      "description": "天道法则的完整与稳定程度。归零则天地崩溃(Game Over)。鸿钧合道后大幅提升。量劫期间下降。"
+    },
+    "wuClanPower": {
+      "name": "巫族势力",
+      "id": "wu_clan_power",
+      "min": 0, "max": 100,
+      "initial": 5,
+      "description": "巫族的综合实力。龙汉初劫后开始崛起，巫妖时代达到巅峰，巫妖大战后衰落。十二祖巫的存亡直接影响此值。"
+    },
+    "yaoClanPower": {
+      "name": "妖族势力",
+      "id": "yao_clan_power",
+      "min": 0, "max": 100,
+      "initial": 5,
+      "description": "妖族的综合实力。与巫族同步崛起。天庭建立后大幅跃升。帝俊太一的存亡直接影响此值。"
+    },
+    "demonInfluence": {
+      "name": "魔道扩散",
+      "id": "demon_influence",
+      "min": 0, "max": 100,
+      "initial": 5,
+      "description": "罗睺魔道在洪荒的渗透程度。高值触发心魔事件、域外天魔出没。罗睺陨落后不降反升(散入天地)，鸿钧合道后受抑制。"
+    },
+    "humanDevelopment": {
+      "name": "人族发展",
+      "id": "human_development",
+      "min": 0, "max": 100,
+      "initial": 0,
+      "description": "人族的文明发展度。女娲造人前为0。造人后缓慢增长。三皇治世后加速。巫妖大战后成为天地主角。"
+    },
+    "hongjunState": {
+      "name": "鸿钧状态",
+      "id": "hongjun_state",
+      "enum": ["pre_merge", "merging", "merged", "dormant", "active"],
+      "initial": "pre_merge",
+      "description": "鸿钧道人的存在状态。pre_merge(合道前)→merging(合道中)→merged(已合道)→dormant(天道休眠)→active(天道显化)。合道后鸿钧不再以个体存在，而是天道本身。"
+    },
+    "luohuoState": {
+      "name": "罗睺状态",
+      "id": "luohuo_state",
+      "enum": ["dormant", "active", "weakened", "defeated", "scattered", "resurgent"],
+      "initial": "dormant",
+      "description": "罗睺的存在状态。dormant(潜伏)→active(活跃)→weakened(诛仙阵破)→defeated(陨落)→scattered(魔气散入天地)→resurgent(特殊条件下魔道复兴)。"
+    }
+  },
+
+  "evolutionRules": {
+    "description": "每个状态变量定义其自然演化规则。每经过N个剧情节点(tick)，世界自动演化一次。",
+    "tickInterval": 3,
+    "description_tick": "每3个剧情节点触发一次世界演化。约等于游戏中'一段时间'的流逝。",
+
+    "rules": {
+      "spiritual_density": {
+        "naturalChange": -0.5,
+        "perTick": -0.5,
+        "description": "先天灵气随时间自然衰减。每tick降低0.5点。",
+        "modifiers": [
+          {"condition": "tiandao_stability < 30", "delta": -0.3, "reason": "天道不稳，灵气逸散加速"},
+          {"condition": "demon_influence > 40", "delta": -0.2, "reason": "魔气侵蚀，污染灵气"},
+          {"condition": "human_development > 50", "delta": -0.1, "reason": "人族大兴，消耗天地灵气"},
+          {"condition": "wu_yao_war_active", "delta": -1.0, "reason": "巫妖大战，天地破碎，灵气大量流失"},
+          {"condition": "sky_is_broken", "delta": -2.0, "reason": "天柱折，灵气如洪水般泄出"}
+        ],
+        "playerActions": [
+          {"action": "meditate_at_leyline", "delta": 0, "localEffect": "修炼收益×2", "reason": "在灵脉处修炼"},
+          {"action": "seal_spiritual_vein", "delta": -1.0, "reason": "封印灵脉，保留灵气"},
+          {"action": "release_spiritual_vein", "delta": 5.0, "reason": "释放封印的灵脉"},
+          {"action": "plant_spiritual_root", "delta": 2.0, "reason": "种植灵根，孕育灵气"}
+        ]
+      },
+
+      "tiandao_stability": {
+        "naturalChange": 0.3,
+        "perTick": 0.3,
+        "description": "天道有自我修复的趋势。每tick自然恢复0.3点。",
+        "modifiers": [
+          {"condition": "hongjun_state == 'merged'", "delta": 0.5, "reason": "鸿钧合道后天道具備自我修复之力"},
+          {"condition": "demon_influence > 50", "delta": -0.5, "reason": "魔道侵蚀天道法则"},
+          {"condition": "wu_yao_war_active", "delta": -1.5, "reason": "大劫冲击天道根基"},
+          {"condition": "sky_is_broken", "delta": -3.0, "reason": "天柱断裂，天道法则濒临崩溃"},
+          {"condition": "reincarnation_exists == false", "delta": -0.2, "reason": "亡灵无归处，因果混乱"},
+          {"condition": "saints_count >= 4", "delta": 0.3, "reason": "多位圣人共同维护天道"}
+        ],
+        "playerActions": [
+          {"action": "complete_great_merit", "delta": 10.0, "reason": "完成大功德（如助女娲补天）"},
+          {"action": "defy_tiandao", "delta": -5.0, "reason": "逆天而行，冲击天道秩序"},
+          {"action": "help_hongjun_merge", "delta": 30.0, "reason": "助鸿钧合道——直接影响合道成功率"},
+          {"action": "become_saint", "delta": 5.0, "reason": "以圣人之力稳固天道"}
+        ]
+      },
+
+      "wu_clan_power": {
+        "naturalChange": 0,
+        "perTick": 0,
+        "description": "巫族势力不会自动变化——取决于十二祖巫的存亡和重大事件。",
+        "phaseModifiers": [
+          {"phase": "dragon_phoenix_war", "delta": 0.2, "reason": "巫族在三族大战后悄然崛起"},
+          {"phase": "dao_mo_war", "delta": 0.5, "reason": "巫族趁乱扩张"},
+          {"phase": "zixiao_palace", "delta": 0.8, "reason": "十二祖巫完全成长"},
+          {"phase": "wu_yao_rise", "delta": 1.0, "reason": "巫族鼎盛时期"},
+          {"phase": "wu_yao_war", "delta": -2.0, "reason": "巫妖大战，祖巫陨落"}
+        ],
+        "triggerEvents": [
+          {"event": "houtu_becomes_reincarnation", "delta": -15, "reason": "后土化轮回，十二都天神煞大阵缺一"},
+          {"event": "zhurong_dies", "delta": -8, "reason": "祝融战死"},
+          {"event": "gonggong_broken_pillar", "delta": -25, "reason": "共工怒触不周山——巫族最后的挣扎"},
+          {"event": "all_ancestral_witches_dead", "delta": -100, "reason": "十二祖巫尽灭，巫族退出历史舞台"}
+        ],
+        "playerActions": [
+          {"action": "join_wu_clan", "delta": 2.0, "reason": "加入巫族，提升士气"},
+          {"action": "save_ancestral_witch", "delta": 10.0, "reason": "救下一尊祖巫的性命"},
+          {"action": "kill_ancestral_witch", "delta": -10.0, "reason": "击杀一尊祖巫"},
+          {"action": "help_perfect_12_gods_formation", "delta": 20.0, "reason": "帮助完善十二都天神煞大阵"}
+        ]
+      },
+
+      "yao_clan_power": {
+        "naturalChange": 0,
+        "perTick": 0,
+        "description": "妖族势力不会自动变化——取决于天庭的建立和重大事件。",
+        "phaseModifiers": [
+          {"phase": "dragon_phoenix_war", "delta": 0.3, "reason": "妖族在混乱中幸存"},
+          {"phase": "dao_mo_war", "delta": 0.5, "reason": "妖族参战赢得声望"},
+          {"phase": "zixiao_palace", "delta": 1.0, "reason": "帝俊太一听道后实力大增"},
+          {"phase": "wu_yao_rise", "delta": 1.5, "reason": "天庭建立，万妖来朝"},
+          {"phase": "wu_yao_war", "delta": -2.0, "reason": "巫妖大战，妖族元气大伤"}
+        ],
+        "triggerEvents": [
+          {"event": "heaven_court_established", "delta": 30, "reason": "天庭建立——妖族最辉煌的时刻"},
+          {"event": "dijun_dies", "delta": -25, "reason": "妖皇帝俊陨落"},
+          {"event": "taiyi_dies", "delta": -25, "reason": "东皇太一陨落"},
+          {"event": "chaos_bell_lost", "delta": -10, "reason": "混沌钟失落"},
+          {"event": "both_emperors_dead", "delta": -100, "reason": "双皇尽陨，妖族树倒猢狲散"}
+        ],
+        "playerActions": [
+          {"action": "join_yao_clan", "delta": 2.0, "reason": "加入妖族"},
+          {"action": "help_establish_heaven_court", "delta": 15.0, "reason": "协助建立天庭"},
+          {"action": "save_dijun", "delta": 25.0, "reason": "在巫妖大战中救下帝俊"},
+          {"action": "save_taiyi", "delta": 25.0, "reason": "在巫妖大战中救下东皇太一"}
+        ]
+      },
+
+      "demon_influence": {
+        "naturalChange": 0.2,
+        "perTick": 0.2,
+        "description": "魔道在天地间自然渗透。只要世间有争斗，杀伐之气就会滋养魔道。",
+        "modifiers": [
+          {"condition": "tribes_status == 'war'", "delta": 1.0, "reason": "三族大战产生大量杀伐之气"},
+          {"condition": "wu_yao_war_active", "delta": 0.8, "reason": "巫妖大战——杀伐之气冲天"},
+          {"condition": "hongjun_state == 'merged'", "delta": -0.3, "reason": "天道完整后对魔道有抑制作用"},
+          {"condition": "reincarnation_exists", "delta": -0.1, "reason": "轮回建立，亡灵有归处，怨气减少"},
+          {"condition": "luohuo_state == 'defeated'", "delta": -0.5, "reason": "罗睺本体已灭，魔道失去源头"},
+          {"condition": "luohuo_state == 'scattered'", "delta": 1.5, "reason": "罗睺自爆，魔气散入天地——短期反升！"},
+          {"condition": "any_war_active", "delta": 0.5, "reason": "任何形式的战争都在滋养魔道"}
+        ],
+        "playerActions": [
+          {"action": "help_luohuo", "delta": 10.0, "reason": "直接帮助罗睺，魔道大盛"},
+          {"action": "expose_luohuo", "delta": -5.0, "reason": "提前揭露阴谋，减少杀伐"},
+          {"action": "purify_demon_qi", "delta": -2.0, "reason": "净化一处魔气污染"},
+          {"action": "accept_killing_dao", "delta": 5.0, "reason": "自身接纳杀伐之道"},
+          {"action": "make_peace_between_factions", "delta": -3.0, "reason": "调停各方纷争，减少杀伐"}
+        ]
+      },
+
+      "human_development": {
+        "naturalChange": 0,
+        "perTick": 0,
+        "description": "人族在女娲造人前为0。造人后缓慢增长。特定事件加速发展。",
+        "prerequisites": {
+          "condition": "flag_nuwa_created_humans",
+          "reason": "女娲造人之后，人族发展系统才激活"
+        },
+        "phaseModifiers": [
+          {"phase": "wu_yao_rise", "delta": 0.3, "reason": "人族在巫妖夹缝中艰难生存"},
+          {"phase": "wu_yao_war", "delta": -0.5, "reason": "巫妖大战波及人族"},
+          {"phase": "post_war", "delta": 1.5, "reason": "巫妖两败俱伤，人族成为天地主角"}
+        ],
+        "triggerEvents": [
+          {"event": "nuwa_creates_humans", "delta": 5, "reason": "女娲造人——人类诞生"},
+          {"event": "taught_fire", "delta": 10, "reason": "钻木取火——文明开端"},
+          {"event": "fuxi_bagua", "delta": 15, "reason": "伏羲演八卦——人道确立"},
+          {"event": "shennong_herbs", "delta": 15, "reason": "神农尝百草——医药之始"},
+          {"event": "huangdi_unifies", "delta": 25, "reason": "轩辕统一——华夏初成"},
+          {"event": "human_protected_in_war", "delta": 5, "reason": "在巫妖大战中保护人族"},
+          {"event": "reincarnation_exists", "delta": 3, "reason": "轮回建立，人类有来世——文明传承有了意义"}
+        ],
+        "playerActions": [
+          {"action": "teach_humans_skill", "delta": 5.0, "reason": "向人族传授一项技能"},
+          {"action": "protect_human_tribe", "delta": 3.0, "reason": "保护一个人族部落"},
+          {"action": "become_human_guardian", "delta": 10.0, "reason": "成为人族的守护者"},
+          {"action": "sacrifice_humans", "delta": -15.0, "reason": "以人族为祭品"}
+        ]
+      },
+
+      "hongjun_state": {
+        "naturalChange": "none",
+        "perTick": "不适用",
+        "description": "鸿钧的状态由关键事件驱动，不随时间自然变化。",
+        "stateTransitions": [
+          {"from": "pre_merge", "to": "merging", "trigger": "道魔之战后鸿钧选择合道", "chapter": 2},
+          {"from": "merging", "to": "merged", "trigger": "合道仪式完成", "chapter": 2},
+          {"from": "merged", "to": "dormant", "trigger": "天道稳定后鸿钧意识退居幕后", "chapter": 3},
+          {"from": "dormant", "to": "active", "trigger": "天地失衡时鸿钧显化降旨", "chapter": "any"}
+        ],
+        "effectsByState": {
+          "pre_merge": {"tiandao_stability_tick": 0, "can_interact": true, "description": "可作为NPC互动。鸿钧是不周山上的道士。"},
+          "merging": {"tiandao_stability_tick": 0, "can_interact": false, "description": "合道进行中，无人可打扰。"},
+          "merged": {"tiandao_stability_tick": 0.5, "can_interact": false, "description": "鸿钧已是天道。不再以个体存在。"},
+          "dormant": {"tiandao_stability_tick": 0.3, "can_interact": false, "description": "天道自行运转。"},
+          "active": {"tiandao_stability_tick": 1.0, "can_interact": true, "description": "鸿钧显化——极为罕见。"}
+        }
+      },
+
+      "luohuo_state": {
+        "naturalChange": "none",
+        "perTick": "不适用",
+        "description": "罗睺的状态由关键事件驱动。",
+        "stateTransitions": [
+          {"from": "dormant", "to": "active", "trigger": "龙汉初劫高潮——罗睺现身", "chapter": 1},
+          {"from": "active", "to": "weakened", "trigger": "四圣突破诛仙剑阵", "chapter": 1},
+          {"from": "weakened", "to": "defeated", "trigger": "鸿钧斩杀罗睺", "chapter": 2},
+          {"from": "defeated", "to": "scattered", "trigger": "罗睺自爆元神", "chapter": 2},
+          {"from": "scattered", "to": "resurgent", "trigger": "demon_influence > 80 且 tiandao_stability < 20", "chapter": "any", "description": "极为罕见——魔道复兴"},
+          {"from": "active", "to": "defeated", "trigger": "玩家群起攻之(隐藏路径)", "chapter": 2}
+        ],
+        "effectsByState": {
+          "dormant": {"demon_influence_tick": 0, "can_encounter": false},
+          "active": {"demon_influence_tick": 1.0, "can_encounter": true, "description": "罗睺可作为NPC/Boss交互"},
+          "weakened": {"demon_influence_tick": 0.5, "can_encounter": true},
+          "defeated": {"demon_influence_tick": -0.5, "can_encounter": false, "description": "罗睺已死——但他的弟子仍在"},
+          "scattered": {"demon_influence_tick": 0.3, "can_encounter": false, "description": "魔道已融入天地本身"},
+          "resurgent": {"demon_influence_tick": 2.0, "can_encounter": true, "description": "魔道复兴——洪荒再次面临浩劫"}
+        }
+      }
+    }
+  },
+
+  "compoundTriggers": {
+    "description": "当多个状态变量同时满足条件时，触发特殊世界事件。这些是'历史的转折点'。",
+
+    "triggers": [
+      {
+        "id": "trigger_tribes_war_inevitable",
+        "name": "三族大战不可避免",
+        "conditions": {
+          "tribes_status": "tense",
+          "demon_influence": {"min": 10}
+        },
+        "effect": "三族矛盾激化节点强制推进",
+        "narrativeBroadcast": "三族之间的气氛愈发紧张。空气中弥漫着火药味——大战一触即发。"
+      },
+      {
+        "id": "trigger_luohuo_reveals",
+        "name": "罗睺现身时机成熟",
+        "conditions": {
+          "tribes_status": "war",
+          "demon_influence": {"min": 25},
+          "undead_population": {"min": 20}
+        },
+        "effect": "罗睺在战场中央现身",
+        "narrativeBroadcast": "战场中央，一道血红色的光柱冲天而起。杀伐之气凝聚为人形——罗睺现身了。"
+      },
+      {
+        "id": "trigger_hongjun_can_merge",
+        "name": "鸿钧合道条件满足",
+        "conditions": {
+          "luohuo_state": "defeated",
+          "tiandao_stability": {"max": 40},
+          "hongjun_state": "pre_merge"
+        },
+        "effect": "解锁鸿钧合道剧情",
+        "narrativeBroadcast": "罗睺已败。天道不全的真相浮出水面。鸿钧踏上不周山巅——他准备以身合道。"
+      },
+      {
+        "id": "trigger_zixiao_opens",
+        "name": "紫霄宫讲道开启",
+        "conditions": {
+          "hongjun_state": "merged",
+          "tiandao_stability": {"min": 60}
+        },
+        "effect": "紫霄宫钟声响彻洪荒",
+        "narrativeBroadcast": "紫霄宫中钟声响起。三千修士闻声而动——洪荒最盛大的讲道，即将开始。"
+      },
+      {
+        "id": "trigger_heaven_court_possible",
+        "name": "天庭建立时机",
+        "conditions": {
+          "yao_clan_power": {"min": 20},
+          "hongjun_state": "merged"
+        },
+        "effect": "帝俊开始筹划天庭",
+        "narrativeBroadcast": "帝俊仰望星空，眼中闪烁着帝王之光。'天庭——当立于不周山之上。'"
+      },
+      {
+        "id": "trigger_reincarnation_possible",
+        "name": "后土化轮回的时机",
+        "conditions": {
+          "wu_clan_power": {"min": 30},
+          "undead_population": {"min": 30},
+          "houtu_alive": true
+        },
+        "effect": "后土开始游历洪荒，目睹亡灵之苦",
+        "narrativeBroadcast": "后土行走于洪荒大地。她看到无数亡灵飘零，眼中充满了悲悯。"
+      },
+      {
+        "id": "trigger_wu_yao_war_inevitable",
+        "name": "巫妖大战爆发",
+        "conditions": {
+          "wu_clan_power": {"min": 40},
+          "yao_clan_power": {"min": 40},
+          "heaven_court_established": true,
+          "phase": "wu_yao_rise"
+        },
+        "effect": "巫妖大战序幕拉开",
+        "narrativeBroadcast": "巫妖两族的矛盾已经到了不可调和的地步。天地之间——战云密布。"
+      },
+      {
+        "id": "trigger_nuwa_creates_humans",
+        "name": "女娲造人的灵感",
+        "conditions": {
+          "zixiao_complete": true,
+          "nuwa_alive": true,
+          "tiandao_stability": {"min": 50}
+        },
+        "effect": "女娲开始捏黄土造人",
+        "narrativeBroadcast": "女娲以黄土和水，仿照先天道体的模样，捏出了一个个小生灵。"
+      },
+      {
+        "id": "trigger_sky_collapse",
+        "name": "不周山可能断裂",
+        "conditions": {
+          "wu_yao_war_active": true,
+          "wu_clan_power": {"max": 20},
+          "yao_clan_power": {"max": 20},
+          "gonggong_alive": true
+        },
+        "effect": "共工怒触不周山概率提升",
+        "narrativeBroadcast": "共工见战友尽皆战死，悲愤冲霄。他的双眼——盯上了不周山。"
+      },
+      {
+        "id": "trigger_human_era",
+        "name": "人族时代降临",
+        "conditions": {
+          "human_development": {"min": 10},
+          "wu_clan_power": {"max": 15},
+          "yao_clan_power": {"max": 15},
+          "wu_yao_war_ended": true
+        },
+        "effect": "人族成为天地主角",
+        "narrativeBroadcast": "巫妖两族两败俱伤。洪荒舞台终于空了——然后，人族登台。"
+      }
+    ]
+  },
+
+  "worldTickEngine": {
+    "description": "世界演化的核心引擎逻辑。每3个剧情节点执行一次。",
+    "pseudocode": "function worldTick(): for each stateVariable: newValue = currentValue + naturalChange + Σ(modifier.delta where modifier.condition is true) + Σ(phaseModifier.delta for currentPhase). clamp newValue within [min, max]. if hongjun/luohuo state: check stateTransitions. check compoundTriggers. emit worldStateChanged event.",
+    "exampleTick": {
+      "phase": "wu_yao_rise",
+      "currentStates": {
+        "spiritual_density": 75, "tiandao_stability": 70,
+        "wu_clan_power": 35, "yao_clan_power": 40,
+        "demon_influence": 15, "human_development": 3,
+        "hongjun_state": "merged", "luohuo_state": "scattered"
+      },
+      "tickResult": {
+        "spiritual_density": "75 + (-0.5) + (-0.1 human>50触发) = 74.4",
+        "tiandao_stability": "70 + (+0.3) + (+0.5 hongjun_merged) = 70.8",
+        "wu_clan_power": "35 + (+1.0 wu_yao_rise phase) = 36",
+        "yao_clan_power": "40 + (+1.5 wu_yao_rise phase) = 41.5",
+        "demon_influence": "15 + (+0.2) + (-0.3 hongjun_merged) + (-0.5 luohuo_scattered不适用,是+0.3) = 15.2",
+        "human_development": "3 + (+0.3 wu_yao_rise) = 3.3",
+        "hongjun_state": "merged (稳定,无需转换)",
+        "luohuo_state": "scattered (稳定)"
+      }
+    }
+  },
+
+  "playerImpactSystem": {
+    "description": "玩家的每一个选择都通过 Effect 系统影响世界状态。Effect 类型 world_state_change 直接修改世界状态变量。",
+    "effectExample": {
+      "playerAction": "在巫妖大战中救下帝俊",
+      "effect": [
+        {"type": "world_state_change", "target": "yao_clan_power", "value": 25},
+        {"type": "world_state_change", "target": "wu_clan_power", "value": -5},
+        {"type": "world_state_change", "target": "tiandao_stability", "value": -5},
+        {"type": "flag_set", "target": "flag_saved_dijun", "value": true}
+      ],
+      "narrative": "你以自身道法替帝俊挡下了致命一击。帝俊重伤但存活。妖族感激涕零——但天道因果因你的干预而轻微失衡。"
+    }
+  },
+
+  "godotIntegration": {
+    "autoloadName": "WorldStateEngine",
+    "scriptPath": "res://scripts/world_state_engine.gd",
+    "signals": [
+      "world_ticked(delta: Dictionary)",
+      "state_changed(state_id: String, old_value, new_value)",
+      "compound_trigger_activated(trigger_id: String)",
+      "state_transition(state_id: String, from: String, to: String)"
+    ],
+    "methods": [
+      "func get_state(state_id: String) -> Variant",
+      "func modify_state(state_id: String, delta: float, reason: String) -> void",
+      "func tick_world() -> Dictionary",
+      "func check_compound_triggers() -> Array",
+      "func get_narrative_summary() -> String",
+      "func serialize() -> Dictionary",
+      "func deserialize(data: Dictionary) -> void"
+    ]
+  }
+}

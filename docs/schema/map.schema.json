@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://honghuang-simulator.game/schema/map.schema.json",
+  "title": "洪荒历史模拟器 — 地图 Schema",
+  "description": "场景/地图/地点的完整数据定义。2D 俯视图 + 3D 场景双模式兼容。支持地点连接图和快速旅行。",
+  "type": "object",
+  "required": ["id", "name", "chapter", "locations"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^map_"},
+    "name": {"type": "string"},
+    "chapter": {"type": "integer", "minimum": 0, "maximum": 5},
+    "type": {
+      "type": "string",
+      "enum": ["overworld", "chapter_map", "interior", "battlefield", "divine_realm", "dungeon"],
+      "default": "chapter_map"
+    },
+    "dimensions": {
+      "type": "object",
+      "description": "地图尺寸（图块单位 for 2D, 世界单位 for 3D）",
+      "properties": {
+        "width_2d": {"type": "integer", "default": 100},
+        "height_2d": {"type": "integer", "default": 80},
+        "width_3d": {"type": "number"},
+        "height_3d": {"type": "number"},
+        "depth_3d": {"type": "number"}
+      }
+    },
+    "tileset_2d": {"type": "string", "description": "2D 图块集路径"},
+    "terrain_3d": {"type": "string", "description": "3D 地形资源路径"},
+    "locations": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/Location"},
+      "minItems": 1
+    },
+    "connections": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/MapConnection"},
+      "description": "地点之间的连接路径"
+    },
+    "ambientSfx": {"type": "string", "description": "环境音效"},
+    "weatherPresets": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "可能的天气效果ID"
+    }
+  },
+  "$defs": {
+    "Location": {
+      "type": "object",
+      "required": ["id", "name", "type"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^loc_"},
+        "name": {"type": "string"},
+        "type": {
+          "type": "string",
+          "enum": [
+            "divine_realm", "faction_base", "wilderness",
+            "dungeon", "city", "battlefield", "hidden",
+            "node_marker", "portal"
+          ]
+        },
+        "description": {"type": "string", "maxLength": 200},
+        "position_2d": {
+          "type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2,
+          "description": "2D 地图上的位置 [x, y]"
+        },
+        "position_3d": {
+          "type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3,
+          "description": "3D 空间坐标 [x, y, z]（未来使用）"
+        },
+        "rotation_3d": {
+          "type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3,
+          "description": "3D 旋转 [pitch, yaw, roll]"
+        },
+        "icon": {"type": "string", "description": "地图图标资源ID"},
+        "connectedNodeIds": {
+          "type": "array", "items": {"type": "string"},
+          "description": "在此位置触发的剧情节点ID"
+        },
+        "sceneFile_2d": {"type": "string", "description": "Godot 2D 场景文件"},
+        "sceneFile_3d": {"type": "string", "description": "Godot 3D 场景文件"},
+        "camera_2d": {
+          "type": "object",
+          "properties": {
+            "zoom": {"type": "number"}, "limitLeft": {"type": "integer"},
+            "limitRight": {"type": "integer"}, "limitTop": {"type": "integer"},
+            "limitBottom": {"type": "integer"}
+          }
+        },
+        "camera_3d": {
+          "type": "object",
+          "properties": {
+            "fov": {"type": "number", "default": 70},
+            "near": {"type": "number", "default": 0.1},
+            "far": {"type": "number", "default": 1000}
+          }
+        },
+        "accessibleBy": {
+          "type": "array", "items": {"type": "string"},
+          "description": "允许进入的势力ID列表。空=所有"
+        },
+        "requiresFlag": {"type": "string", "description": "需要flag才能解锁"},
+        "requiresItem": {"type": "string", "description": "需要物品才能进入"},
+        "encounterRate": {
+          "type": "number", "minimum": 0, "maximum": 1, "default": 0,
+          "description": "随机遇敌概率"
+        },
+        "encounterPool": {
+          "type": "array", "items": {"type": "string"},
+          "description": "可能遇到的敌人ID池"
+        },
+        "bgm": {"type": "string"},
+        "lightingPreset": {"type": "string", "description": "光照预设ID (2D环境色/3D灯光)"}
+      }
+    },
+    "MapConnection": {
+      "type": "object",
+      "required": ["from", "to"],
+      "properties": {
+        "from": {"type": "string", "description": "起点 location ID"},
+        "to": {"type": "string", "description": "终点 location ID"},
+        "type": {
+          "type": "string",
+          "enum": ["walk", "fly", "portal", "secret", "one_way"],
+          "default": "walk"
+        },
+        "travelTime": {"type": "integer", "default": 1, "description": "旅行消耗节点数"},
+        "requiresItem": {"type": "string"},
+        "requiresFlag": {"type": "string"},
+        "hiddenUntilDiscovered": {"type": "boolean", "default": false},
+        "pathPoints_2d": {
+          "type": "array",
+          "items": {"type": "array", "items": {"type": "number"}},
+          "description": "路径曲线控制点"
+        }
+      }
+    }
+  }
+}

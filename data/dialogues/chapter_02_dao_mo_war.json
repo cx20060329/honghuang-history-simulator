@@ -1,0 +1,687 @@
+{
+  "meta": {
+    "chapter": 2,
+    "title": "道魔之争",
+    "phase": "dao_mo_war",
+    "nodeCount": 20,
+    "themes": [
+      "鸿钧证道",
+      "诛仙剑阵",
+      "天道确立",
+      "圣位初开"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "node_c2_start",
+      "scene": "bg_aftermath_ruins",
+      "bgm": "bgm_new_dawn",
+      "narration": "龙汉初劫的硝烟尚未完全散去。三族残部在废墟上收拾残局，洪荒大地满目疮痍。但你敏锐地察觉到了——罗睺虽陨，他自爆时散入天地的魔气并未彻底消散。域外天魔已然诞生，它们潜伏在修士的心魔之中。\n\n而更令人在意的是——鸿钧在那一战之后便消失了。没有人知道他去了哪里。",
+      "dialogue": null,
+      "innerMonologue": "罗睺已死。但杀伐之道真的消亡了吗？鸿钧又在何处？洪荒的未来将走向何方？",
+      "type": "story",
+      "effects": [
+        {
+          "type": "flag_set",
+          "target": "flag_dao_mo_chapter_start",
+          "value": true
+        }
+      ],
+      "worldChanges": {
+        "chapter": 2
+      },
+      "nextNodes": {
+        "auto": "node_c2_hongjun_calling"
+      }
+    },
+    {
+      "id": "node_c2_hongjun_calling",
+      "scene": "bg_mountain_peak",
+      "bgm": "bgm_hongjun_theme",
+      "narration": "不周山巅。鸿钧独自立于云端，仰观天道。他已经在这里站了很久——久到没有人记得他何时来此。\n\n你登上不周山时，他转过身来。那双眼睛里没有罗睺的癫狂，没有祖龙的威严，只有一种近乎冷漠的平静。那是看透了天道运转之后才会有的眼神。",
+      "dialogue": {
+        "speaker": "鸿钧",
+        "text": "你来了。我知道你会来。三族大战时你就在场——你感知到了罗睺的魔气，见证了诛仙剑阵的崩溃。告诉我——你如何看待罗睺？",
+        "tone": "平静如水，深不可测"
+      },
+      "innerMonologue": "他在考我。这看似简单的问题，或许将决定我未来的道路。",
+      "type": "choice",
+      "choices": [
+        {
+          "id": "choice_c2_condemn_luohuo",
+          "text": "「罗睺罪无可赦，以苍生为祭品。」",
+          "description": "明确的正道立场。声望+10，鸿钧关系+15。",
+          "effects": [
+            {
+              "type": "attribute_change",
+              "target": "shengwang",
+              "value": 10
+            },
+            {
+              "type": "relationship_change",
+              "target": "hongjun",
+              "value": 15
+            }
+          ],
+          "nextNodeId": "node_c2_hongjun_approves"
+        },
+        {
+          "id": "choice_c2_understand_luohuo",
+          "text": "「罗睺错了路，但其道不虚。」",
+          "description": "客观分析。心性+10，鸿钧关系+10。",
+          "effects": [
+            {
+              "type": "attribute_change",
+              "target": "xinxing",
+              "value": 10
+            },
+            {
+              "type": "relationship_change",
+              "target": "hongjun",
+              "value": 10
+            }
+          ],
+          "nextNodeId": "node_c2_hongjun_approves"
+        },
+        {
+          "id": "choice_c2_defend_killing_dao",
+          "text": "「杀伐之道，未必邪途。」",
+          "description": "为罗睺辩护。需flag_helped_luohuo。",
+          "conditions": [
+            {
+              "type": "flag",
+              "target": "flag_helped_luohuo",
+              "operator": "==",
+              "value": true
+            }
+          ],
+          "effects": [
+            {
+              "type": "relationship_change",
+              "target": "hongjun",
+              "value": -5
+            },
+            {
+              "type": "attribute_change",
+              "target": "xinxing",
+              "value": -5
+            }
+          ],
+          "nextNodeId": "node_c2_hongjun_warns",
+          "lockedHint": "需曾在第一章帮助罗睺"
+        }
+      ],
+      "effects": [],
+      "worldChanges": {},
+      "nextNodes": {}
+    },
+    {
+      "id": "node_c2_hongjun_approves",
+      "scene": "bg_mountain_peak",
+      "bgm": "bgm_hongjun_theme",
+      "narration": "鸿钧微微颔首。他抬手一指天际——天穹之上，一道若有若无的裂痕隐约可见。那是罗睺自爆时在天道上留下的伤痕。",
+      "dialogue": {
+        "speaker": "鸿钧",
+        "text": "罗睺走错了路——但他发现了一个真相：天道不全。盘古开天时三千混沌魔神大多陨落，他们所掌之道也随之破碎。我欲以身合道，以补天缺。但此事……需要有人为我护法。你可愿意？",
+        "tone": "罕见地流露出一丝恳切"
+      },
+      "innerMonologue": "以身合道……这意味着鸿钧将放弃自我，融入天道之中。这是何等巨大的牺牲？",
+      "type": "choice",
+      "choices": [
+        {
+          "id": "choice_c2_accept_protect",
+          "text": "「愿为前辈护法！」",
+          "description": "守护鸿钧合道。鸿钧关系+30。",
+          "effects": [
+            {
+              "type": "relationship_change",
+              "target": "hongjun",
+              "value": 30
+            },
+            {
+              "type": "flag_set",
+              "target": "flag_protect_hongjun",
+              "value": true
+            }
+          ],
+          "nextNodeId": "node_c2_prepare_merging"
+        },
+        {
+          "id": "choice_c2_hesitate",
+          "text": "「前辈……这代价是否太大？」",
+          "description": "表示担忧。心性+5。",
+          "effects": [
+            {
+              "type": "attribute_change",
+              "target": "xinxing",
+              "value": 5
+            }
+          ],
+          "nextNodeId": "node_c2_hongjun_explains"
+        }
+      ],
+      "effects": [],
+      "worldChanges": {},
+      "nextNodes": {}
+    },
+    {
+      "id": "node_c2_hongjun_explains",
+      "scene": "bg_mountain_peak_twilight",
+      "bgm": "bgm_hongjun_speech",
+      "narration": "鸿钧望向远方，目光穿越了时空。他看到的不是当下的废墟，而是洪荒的无尽未来——一次次的量劫，一次次的轮回，天地在失衡中挣扎。",
+      "dialogue": {
+        "speaker": "鸿钧",
+        "text": "我若不补天道，洪荒将在失衡中走向崩溃。这不是牺牲——这是选择。盘古选择开天而死，后土将选择化轮回，女娲将选择补天。我们这些老家伙，总得为后来者留下点什么。",
+        "tone": "平静而决然"
+      },
+      "innerMonologue": "他说得对。洪荒需要的不是更多的争斗，而是秩序。天道若不全，量劫将一波接一波，永无止息。",
+      "type": "story",
+      "effects": [
+        {
+          "type": "attribute_change",
+          "target": "xinxing",
+          "value": 8
+        },
+        {
+          "type": "flag_set",
+          "target": "flag_understood_hongjun",
+          "value": true
+        }
+      ],
+      "worldChanges": {},
+      "nextNodes": {
+        "auto": "node_c2_prepare_merging"
+      }
+    },
+    {
+      "id": "node_c2_prepare_merging",
+      "scene": "bg_buzhou_peak_ritual",
+      "bgm": "bgm_ritual_preparation",
+      "narration": "不周山巅，鸿钧开始准备合道仪式。他将造化玉牒置于身前，三千大道的虚影在玉牒中流转。空气中弥漫着一种奇异的静谧——仿佛整个洪荒都在等待着这一刻。\n\n但天际尽头，一丝不祥的血色正在蔓延。那是罗睺陨落时散入天地的魔气——它们感应到了天道即将完整，正在做最后的挣扎。",
+      "dialogue": {
+        "speaker": "杨眉大仙（传音）",
+        "text": "鸿钧道友，你且安心合道。那些残余的魔气——交给我们。",
+        "tone": "沉稳"
+      },
+      "innerMonologue": "罗睺的余孽还在。这次，我必须站在正确的一方。",
+      "type": "choice",
+      "choices": [
+        {
+          "id": "choice_c2_fight_demons",
+          "text": "与杨眉等圣联手，清除域外天魔",
+          "description": "直接参战。道行+10，声望+15。",
+          "effects": [
+            {
+              "type": "attribute_change",
+              "target": "daohang",
+              "value": 10
+            },
+            {
+              "type": "attribute_change",
+              "target": "shengwang",
+              "value": 15
+            }
+          ],
+          "nextNodeId": "node_c2_demon_cleanse"
+        },
+        {
+          "id": "choice_c2_stay_hongjun",
+          "text": "留守鸿钧身旁，确保合道不被打扰",
+          "description": "最关键的守护。鸿钧关系+20。",
+          "effects": [
+            {
+              "type": "relationship_change",
+              "target": "hongjun",
+              "value": 20
+            }
+          ],
+          "nextNodeId": "node_c2_witness_merging"
+        }
+      ],
+      "effects": [],
+      "worldChanges": {
+        "demon_influence": 15,
+        "tiandao_stability": 10
+      },
+      "nextNodes": {}
+    },
+    {
+      "id": "node_c2_demon_cleanse",
+      "scene": "bg_demon_swarm",
+      "bgm": "bgm_battle_demons",
+      "narration": "域外天魔如蝗虫般从天地裂隙中涌出。它们是罗睺最后的遗产——没有实体，只有纯粹的杀意。它们的目标只有一个：阻止鸿钧合道。\n\n杨眉大仙以时空之力封锁了大部分天魔的去路。阴阳老祖以阴阳二气分化魔群。乾坤老祖以乾坤之力镇压魔潮。而你——你站在了最前线。",
+      "dialogue": {
+        "speaker": "域外天魔（齐声）",
+        "text": "杀……杀……杀！天道不全！杀伐永存！",
+        "tone": "混乱而刺耳"
+      },
+      "innerMonologue": "这些天魔没有意识，只有杀意。它们不是生灵——是罗睺死后残留的执念。",
+      "type": "battle",
+      "battleConfig": {
+        "enemyId": "enemy_demon_swarm",
+        "canFlee": false,
+        "victoryNodeId": "node_c2_demon_victory",
+        "defeatNodeId": "node_c2_demon_defeat"
+      },
+      "effects": [],
+      "worldChanges": {},
+      "nextNodes": {}
+    },
+    {
+      "id": "node_c2_demon_victory",
+      "scene": "bg_demon_vanquished",
+      "bgm": "bgm_victory_solemn",
+      "narration": "天魔的尖啸终于平息。你以道法击溃了最后一波魔潮。杨眉大仙向你投来赞许的目光——能在域外天魔的围攻中坚持至此，已证明了你的实力。\n\n天际尽头，不周山方向，一道金光冲天而起。鸿钧——开始了。",
+      "dialogue": {
+        "speaker": "杨眉大仙",
+        "text": "你做得很好。现在——去看吧。看鸿钧如何补全天道。这是洪荒万古以来最重要的一刻。",
+        "tone": "欣慰"
+      },
+      "innerMonologue": "鸿钧……他成功了？还是失败了？",
+      "type": "story",
+      "effects": [
+        {
+          "type": "attribute_change",
+          "target": "daohang",
+          "value": 15
+        },
+        {
+          "type": "attribute_change",
+          "target": "shengwang",
+          "value": 10
+        },
+        {
+          "type": "flag_set",
+          "target": "flag_fought_demons",
+          "value": true
+        }
+      ],
+      "worldChanges": {
+        "demon_influence": -20
+      },
+      "nextNodes": {
+        "auto": "node_c2_witness_merging"
+      }
+    },
+    {
+      "id": "node_c2_demon_defeat",
+      "scene": "bg_demon_overwhelmed",
+      "bgm": "bgm_defeat_dire",
+      "narration": "天魔的数量远超想象。你与诸圣虽奋力抵抗，但仍然有一波天魔突破了防线，直冲不周山巅而去。你身负重伤，但你咬紧牙关，追了上去。",
+      "dialogue": null,
+      "innerMonologue": "不能让它们得逞。鸿钧的合道关系到整个洪荒的命运。",
+      "type": "story",
+      "effects": [
+        {
+          "type": "attribute_change",
+          "target": "daohang",
+          "value": -15
+        },
+        {
+          "type": "attribute_change",
+          "target": "qiyun",
+          "value": -10
+        },
+        {
+          "type": "buff_add",
+          "target": "debuff_demon_corruption",
+          "duration": 15
+        }
+      ],
+      "worldChanges": {
+        "demon_influence": 10
+      },
+      "nextNodes": {
+        "auto": "node_c2_witness_merging"
+      }
+    },
+    {
+      "id": "node_c2_witness_merging",
+      "scene": "bg_hongjun_merging",
+      "bgm": "bgm_merging_epic",
+      "narration": "不周山巅。鸿钧的身体正在变淡——不是消失，而是融入。他的形体、他的意识、他的道，正在与天道本身合而为一。造化玉牒悬浮在他身前，三千大道如丝线般从玉牒中延伸出来，连接到天道的裂缝之上。\n\n一针一线。鸿钧在缝补天道。",
+      "dialogue": {
+        "speaker": "鸿钧（最后的话语）",
+        "text": "吾为天道，天道为吾。吾以吾身，补天之道。自此以后——因果有序，量劫有定。众生各循其道。洪荒……交给你们了。",
+        "tone": "最后的温存，然后归于平静"
+      },
+      "innerMonologue": "鸿钧消失了。但天道——完整了。我能感觉到，天地间的法则在重新编织。因果律在确立。这就是……完整的天道。",
+      "type": "story",
+      "effects": [
+        {
+          "type": "flag_set",
+          "target": "flag_hongjun_merged",
+          "value": true
+        },
+        {
+          "type": "attribute_change",
+          "target": "daohang",
+          "value": 15
+        },
+        {
+          "type": "attribute_change",
+          "target": "xinxing",
+          "value": 10
+        }
+      ],
+      "worldChanges": {
+        "tiandao_stability": 80,
+        "dao_saints_count": 1,
+        "demon_influence": -30,
+        "era": "tiandao_established"
+      },
+      "nextNodes": {
+        "auto": "node_c2_new_era"
+      }
+    },
+    {
+      "id": "node_c2_new_era",
+      "scene": "bg_honghuang_dawn",
+      "bgm": "bgm_new_era",
+      "narration": "天道补全了。洪荒迎来了自开天以来的第一个稳定时期。因果律的确立意味着善有善报、恶有恶果——不再是混沌时期的弱肉强食。\n\n然而你也感知到了另一件事：鸿钧虽已合道，但他并非完全消失了。他成了天道本身。在某些特殊时刻——当天地失衡时——他会降下法旨，以天道的意志干预万物。\n\n新的时代开始了。紫霄宫的大门，即将为洪荒修士打开。",
+      "dialogue": null,
+      "innerMonologue": "鸿钧化作了天道。他不再是那个云淡风轻的道人——他是法则本身。这到底是牺牲，还是升华？",
+      "type": "choice",
+      "choices": [
+        {
+          "id": "choice_c2_seek_zixiao",
+          "text": "感应紫霄宫的召唤，准备前往听道",
+          "description": "追随鸿钧的脚步，寻求更高的大道。",
+          "effects": [
+            {
+              "type": "flag_set",
+              "target": "flag_seeking_zixiao",
+              "value": true
+            }
+          ],
+          "nextNodeId": "node_c3_zixiao_bell"
+        },
+        {
+          "id": "choice_c2_wander_first",
+          "text": "先在洪荒游历一番，巩固修为",
+          "description": "不急于求成。道行+10。",
+          "effects": [
+            {
+              "type": "attribute_change",
+              "target": "daohang",
+              "value": 10
+            }
+          ],
+          "nextNodeId": "node_c2_wandering"
+        }
+      ],
+      "effects": [],
+      "worldChanges": {
+        "chapter_2_complete": true
+      },
+      "nextNodes": {}
+    },
+    {
+      "id": "node_c2_wandering",
+      "scene": "bg_honghuang_peaceful",
+      "bgm": "bgm_wandering",
+      "narration": "你决定在前往紫霄宫之前先在洪荒游历。天道确立之后，洪荒的景象已大不相同。三族的遗迹上长出了新的草木。散修们在各处建立洞府，形成了一个个小型道场。\n\n你在这段游历中巩固了修为，也结识了一些志同道合的道友。但内心深处，你知道紫霄宫的钟声终会响起——那时，你必须做出选择。",
+      "dialogue": null,
+      "innerMonologue": "洪荒看似平静了，但在这平静之下，新的暗流已经开始涌动。妖族、巫族……它们正在积蓄力量。",
+      "type": "story",
+      "effects": [
+        {
+          "type": "attribute_change",
+          "target": "daohang",
+          "value": 10
+        },
+        {
+          "type": "attribute_change",
+          "target": "qiyun",
+          "value": 5
+        }
+      ],
+      "worldChanges": {},
+      "nextNodes": {
+        "auto": "node_c3_zixiao_bell"
+      }
+    },
+    {
+      "id": "node_c2_hongjun_warns",
+      "scene": "bg_mountain_peak_storm",
+      "bgm": "bgm_warning",
+      "narration": "鸿钧看着你，目光中闪过一丝担忧。你曾与罗睺结下因果，杀伐之道的阴影仍在你的道心中潜伏。",
+      "dialogue": {
+        "speaker": "鸿钧",
+        "text": "你已沾染了杀伐之道的因果。这不是你的错——但你需要更加小心。杀伐之道并非邪路——但它极易走偏。罗睺便是前车之鉴。我希望你能走出一条不同的路。",
+        "tone": "严肃而关切"
+      },
+      "innerMonologue": "他在警告我。杀伐之道的因果将如影随形——我必须时刻警惕自己的道心。",
+      "type": "story",
+      "effects": [
+        {
+          "type": "attribute_change",
+          "target": "xinxing",
+          "value": 5
+        },
+        {
+          "type": "flag_set",
+          "target": "flag_hongjun_warning",
+          "value": true
+        }
+      ],
+      "worldChanges": {},
+      "nextNodes": {
+        "auto": "node_c2_prepare_merging"
+      }
+    },
+    {
+      "id": "node_c2_saints_gather",
+      "scene": "bg_sacred_mountain",
+      "bgm": "bgm_council",
+      "narration": "在鸿钧合道之前，杨眉大仙召集了洪荒最强的几位存在。阴阳老祖、乾坤老祖先后到来。加上鸿钧，四位混沌时期存活至今的古老存在齐聚一堂——上一次这样的聚会，还是在讨伐罗睺之时。",
+      "dialogue": {
+        "speaker": "杨眉大仙",
+        "text": "诸位道友。鸿钧欲以身合道——此事若成，天道将完整，洪荒将进入新的纪元。若败——天道崩塌，万物归于混沌。我们没有退路。",
+        "tone": "罕见地凝重"
+      },
+      "innerMonologue": "连杨眉大仙这等存在都如此慎重……此事确实关乎整个洪荒的存亡。",
+      "type": "story",
+      "effects": [
+        {
+          "type": "flag_set",
+          "target": "flag_saints_council",
+          "value": true
+        }
+      ],
+      "worldChanges": {},
+      "nextNodes": {
+        "auto": "node_c2_yin_yang_decision"
+      }
+    },
+    {
+      "id": "node_c2_yin_yang_decision",
+      "scene": "bg_sacred_mountain",
+      "bgm": "bgm_solemn_decision",
+      "narration": "阴阳老祖沉默良久。他在道魔之战中与陷仙剑对抗时道基已经受损。若再次全力出手——他可能会跌落圣位。但他最终还是开口了。",
+      "dialogue": {
+        "speaker": "阴阳老祖",
+        "text": "老朽活了无尽岁月，早已看淡生死。鸿钧道友能为洪荒牺牲——老朽若惜此残躯，岂不愧对天地？护法一事，算我一份。",
+        "tone": "沧桑而决绝"
+      },
+      "innerMonologue": "阴阳老祖……他是真的准备以命相护。这些古老的存在，在关键时刻从不令人失望。",
+      "type": "story",
+      "effects": [
+        {
+          "type": "attribute_change",
+          "target": "xinxing",
+          "value": 5
+        }
+      ],
+      "worldChanges": {},
+      "nextNodes": {
+        "auto": "node_c2_qian_kun_oath"
+      }
+    },
+    {
+      "id": "node_c2_qian_kun_oath",
+      "scene": "bg_sacred_mountain",
+      "bgm": "bgm_oath",
+      "narration": "乾坤老祖的话最少。他只是将手中的乾坤之力凝为一枚印记，放在石桌上。那印记中蕴含着他一半的修为——这是他愿意付出的代价。",
+      "dialogue": {
+        "speaker": "乾坤老祖",
+        "text": "多说无益。我与阴阳道友守外围。杨眉道友居中策应。鸿钧——你只管合道。天塌了，我们顶着。",
+        "tone": "粗犷而坚定"
+      },
+      "innerMonologue": "乾坤老祖不善言辞，但他的行动比任何豪言壮语都更有分量。一半修为——这是何等的决心。",
+      "type": "story",
+      "effects": [
+        {
+          "type": "flag_set",
+          "target": "flag_witnessed_oath",
+          "value": true
+        }
+      ],
+      "worldChanges": {},
+      "nextNodes": {
+        "auto": "node_c2_prepare_merging"
+      }
+    },
+    {
+      "id": "node_c2_world_reaction",
+      "scene": "bg_honghuang_skies",
+      "bgm": "bgm_world_watching",
+      "narration": "鸿钧即将合道的消息传遍了洪荒。大能们反应各异。三清沉默不语——他们是盘古元神所化，与天道有着最深层的联系。帝俊和太一在太阳星上注视着不周山的方向。妖族需要天道完整来确立天庭的正统性。巫族——十二祖巫对此漠不关心。他们不信天道，只信肉身。但他们不知道，天道完整之后，巫族与妖族的冲突将成为下一个量劫的种子。",
+      "dialogue": null,
+      "innerMonologue": "每个人的立场不同，但他们都在等待同一个结果。天道完整——或天地崩溃。",
+      "type": "story",
+      "effects": [
+        {
+          "type": "attribute_change",
+          "target": "daohang",
+          "value": 3
+        }
+      ],
+      "worldChanges": {
+        "world_aware_of_merging": true
+      },
+      "nextNodes": {
+        "auto": "node_c2_prepare_merging"
+      }
+    },
+    {
+      "id": "node_c2_luohuo_legacy",
+      "scene": "bg_dark_void",
+      "bgm": "bgm_demon_echo",
+      "narration": "在合道仪式开始前的最后一刻，你感受到了一阵熟悉的寒意——罗睺残留的意识。它已经没有了自我，只剩下一句不断重复的话：'杀伐……永存……'。\n\n罗睺的陨落并不意味着杀伐之道的终结。它只是化为了另一种形式——域外天魔、心魔、以及潜藏在每个生灵内心深处的杀意。",
+      "dialogue": {
+        "speaker": "罗睺的残响",
+        "text": "你以为……我死了？我无处不在。只要有争斗，我便不死。这也是天道的一部分——你以为鸿钧不明白吗？",
+        "tone": "飘忽不定的回声"
+      },
+      "innerMonologue": "罗睺说得没错。杀伐是天道的一部分——正如阴阳相生。鸿钧合道之后，杀伐不会消失，只是被纳入了秩序之中。",
+      "type": "story",
+      "effects": [
+        {
+          "type": "attribute_change",
+          "target": "xinxing",
+          "value": 3
+        },
+        {
+          "type": "flag_set",
+          "target": "flag_understood_killing_balance",
+          "value": true
+        }
+      ],
+      "worldChanges": {},
+      "nextNodes": {
+        "auto": "node_c2_prepare_merging"
+      }
+    },
+    {
+      "id": "node_c2_merging_climax",
+      "scene": "bg_merging_light",
+      "bgm": "bgm_climax_merging",
+      "narration": "合道到了最关键的时刻。鸿钧的身体已经完全透明——他的意识正在与天道融合。三千大道如丝线般从他身体中穿过，每一根丝线都连接着天道上的一道裂痕。\n\n杨眉大仙在东南方向以时空之道封锁了所有天魔的退路。阴阳老祖在正西方撑起阴阳结界。乾坤老祖在正北方以乾坤之力稳住天地。而你——你站在鸿钧身旁，守护着最后一道防线。",
+      "dialogue": {
+        "speaker": "杨眉大仙（急促）",
+        "text": "撑住！还有最后三百道裂痕——鸿钧道友，快！",
+        "tone": "紧张而坚定"
+      },
+      "innerMonologue": "三百道……两百道……一百道……快了。天道即将完整。",
+      "type": "story",
+      "effects": [
+        {
+          "type": "attribute_change",
+          "target": "daohang",
+          "value": 5
+        },
+        {
+          "type": "attribute_change",
+          "target": "qiyun",
+          "value": -3
+        }
+      ],
+      "worldChanges": {
+        "tiandao_stability": 60
+      },
+      "nextNodes": {
+        "auto": "node_c2_witness_merging"
+      }
+    },
+    {
+      "id": "node_c2_yinyang_sacrifice",
+      "scene": "bg_yinyang_fading",
+      "bgm": "bgm_sacrifice",
+      "narration": "在最后一波天魔冲击中，阴阳老祖的结界出现了裂痕。他没有后退——他将自己剩余的所有修为化为一堵阴阳之墙，堵住了缺口。\n\n当魔潮退去时，阴阳老祖已经不在了。他化作了阴阳之气，融入了天地本身。",
+      "dialogue": {
+        "speaker": "乾坤老祖（低沉）",
+        "text": "老友……你先走一步。待我料理完这边的事——便来寻你。",
+        "tone": "巨大的悲伤被压得极低"
+      },
+      "innerMonologue": "阴阳老祖……牺牲了。他是洪荒最古老的存在之一，如今却化为了天地的一部分。这是荣耀——也是悲伤。",
+      "type": "story",
+      "effects": [
+        {
+          "type": "attribute_change",
+          "target": "xinxing",
+          "value": 10
+        },
+        {
+          "type": "flag_set",
+          "target": "flag_yinyang_sacrificed",
+          "value": true
+        }
+      ],
+      "worldChanges": {
+        "yinyang_laozu": "deceased",
+        "tiandao_stability": 10
+      },
+      "nextNodes": {
+        "auto": "node_c2_witness_merging"
+      }
+    },
+    {
+      "id": "node_c2_qiankun_departure",
+      "scene": "bg_qiankun_solitary",
+      "bgm": "bgm_departure",
+      "narration": "合道完成之后，乾坤老祖独自站在不周山巅，望了许久。他失去了一半修为，失去了最好的道友。他没有说话，只是向天地行了一礼，然后转身离去。\n\n从此洪荒再无乾坤老祖的踪迹。有人说他隐居了，有人说他追随阴阳老祖的脚步化入了天地。只有天道上那一缕乾坤之力，证明他曾经存在过。",
+      "dialogue": null,
+      "innerMonologue": "洪荒最古老的四位存在——鸿钧合道，阴阳牺牲，乾坤远去，只余杨眉一人。这是时代的终结，也是新时代的开始。",
+      "type": "story",
+      "effects": [
+        {
+          "type": "attribute_change",
+          "target": "xinxing",
+          "value": 5
+        },
+        {
+          "type": "flag_set",
+          "target": "flag_qiankun_departed",
+          "value": true
+        }
+      ],
+      "worldChanges": {
+        "qiankun_laozu": "vanished"
+      },
+      "nextNodes": {
+        "auto": "node_c2_new_era"
+      }
+    }
+  ]
+}

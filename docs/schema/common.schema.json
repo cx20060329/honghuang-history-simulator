@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://honghuang-simulator.game/schema/common.schema.json",
+  "title": "洪荒历史模拟器 — 共享定义",
+  "description": "各 Schema 共享的基础类型定义：Condition（条件）和 Effect（效果）。",
+  "$defs": {
+    "Condition": {
+      "type": "object",
+      "required": ["type", "target", "operator", "value"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["attribute", "flag", "character", "item", "relationship", "faction", "achievement", "compound", "world_state"]
+        },
+        "target": {"type": "string"},
+        "operator": {
+          "type": "string",
+          "enum": ["==", "!=", ">=", "<=", ">", "<", "has", "!has"]
+        },
+        "value": {},
+        "requireFlag": {"type": "string"},
+        "negate": {"type": "boolean", "default": false},
+        "conditions": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/Condition"},
+          "description": "compound 类型的子条件"
+        }
+      }
+    },
+    "Effect": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "attribute_change", "flag_set", "flag_clear",
+            "relationship_change", "item_add", "item_remove",
+            "buff_add", "buff_remove", "achievement_unlock",
+            "faction_power_change", "global_event_trigger",
+            "goto_node", "battle_start", "dialogue_trigger",
+            "death", "ending", "skill_unlock", "quest_start",
+            "quest_complete", "location_unlock", "world_state_change",
+            "narrative_broadcast", "heal", "damage"
+          ]
+        },
+        "target": {"type": "string"},
+        "value": {},
+        "duration": {"type": "integer"},
+        "message": {"type": "string", "description": "可选提示文本"}
+      }
+    }
+  }
+}

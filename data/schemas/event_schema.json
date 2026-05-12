@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://honghuang-simulator.game/schemas/event_schema.json",
+  "title": "世界事件 Schema",
+  "description": "世界级事件的完整定义。控制洪荒大事件的触发、传播和效果。",
+  "$defs": {
+    "GlobalEvent": {
+      "type": "object",
+      "required": ["id", "name", "chapter", "triggers", "effects", "propagation"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^global_event_"
+        },
+        "name": {"type": "string"},
+        "chapter": {"type": "integer", "minimum": 1, "maximum": 5},
+        "description": {"type": "string"},
+        "triggers": {
+          "$ref": "#/$defs/EventTriggers"
+        },
+        "effects": {
+          "$ref": "#/$defs/EventEffects"
+        },
+        "propagation": {
+          "$ref": "#/$defs/EventPropagation"
+        },
+        "preventConditions": {
+          "type": "array",
+          "items": {"$ref": "game_data_schema.json#/$defs/Condition"}
+        }
+      }
+    },
+    "EventTriggers": {
+      "type": "object",
+      "description": "事件触发条件",
+      "properties": {
+        "requiredFlags": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "requiredAttributes": {
+          "type": "object",
+          "additionalProperties": {"type": "integer"}
+        },
+        "requiredRelationships": {
+          "type": "object",
+          "additionalProperties": {"type": "integer"}
+        },
+        "nodeReached": {"type": "string"},
+        "autoTrigger": {"type": "boolean", "default": false},
+        "triggerChapter": {"type": "integer"},
+        "repeatable": {"type": "boolean", "default": false},
+        "cooldownNodes": {"type": "integer", "default": 0}
+      }
+    },
+    "EventEffects": {
+      "type": "object",
+      "description": "事件效果",
+      "properties": {
+        "worldStateChanges": {
+          "type": "object",
+          "description": "世界状态变量的改变",
+          "additionalProperties": {"type": "integer"}
+        },
+        "factionPowerChanges": {
+          "type": "object",
+          "description": "势力力量变化",
+          "additionalProperties": {"type": "integer"}
+        },
+        "globalBuffAdd": {
+          "type": "string",
+          "description": "给所有角色添加的全局 Buff ID"
+        },
+        "globalDebuffAdd": {
+          "type": "string",
+          "description": "给所有角色添加的全局 Debuff ID"
+        },
+        "unlockNodes": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "解锁的新节点"
+        },
+        "lockNodes": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "封锁的节点"
+        },
+        "narrativeBroadcast": {
+          "type": "string",
+          "description": "向玩家广播的叙事文本（如：'天边传来巨响，女娲开始补天了！'）"
+        }
+      }
+    },
+    "EventPropagation": {
+      "type": "object",
+      "description": "事件传播规则",
+      "properties": {
+        "method": {
+          "type": "string",
+          "enum": ["instant", "gradual", "conditional"],
+          "description": "instant=立即生效, gradual=逐节点扩散, conditional=条件触发"
+        },
+        "spreadRate": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "扩散速率（gradual 模式）"
+        },
+        "affectedFactions": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "affectedCharacters": {
+          "type": "array",
+          "items": {"type": "string"}
+        }
+      }
+    }
+  }
+}

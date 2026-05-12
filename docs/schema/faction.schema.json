@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://honghuang-simulator.game/schema/faction.schema.json",
+  "title": "洪荒历史模拟器 — 势力 Schema",
+  "description": "阵营/门派/组织的完整数据定义。支持多级势力结构、关系矩阵、等级系统。",
+  "type": "object",
+  "required": ["id", "name", "type", "philosophy", "advantages", "joinConditions"],
+  "properties": {
+    "id": {"type": "string"},
+    "name": {"type": "string", "maxLength": 20},
+    "type": {
+      "type": "string",
+      "enum": ["major", "minor", "hidden", "extinct"],
+      "description": "势力规模: major=大道统, minor=小门派, hidden=隐世, extinct=已灭"
+    },
+    "philosophy": {"type": "string", "description": "势力理念（叙事描述）"},
+    "leader": {"type": "string", "description": "现任领袖角色ID"},
+    "founder": {"type": "string", "description": "创立者角色ID"},
+    "foundedIn": {"type": "string", "description": "创立于哪个阶段(phase)"},
+    "coreMembers": {
+      "type": "array",
+      "items": {"type": "string"},
+      "minItems": 1
+    },
+    "territory": {"$ref": "#/$defs/Territory"},
+    "advantages": {"$ref": "#/$defs/FactionAdvantages"},
+    "obligations": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "加入势力的义务/行为限制"
+    },
+    "joinConditions": {
+      "type": "array",
+      "items": {"$ref": "./common.schema.json#/$defs/Condition"}
+    },
+    "relationsMatrix": {
+      "type": "object",
+      "description": "与其他势力的初始关系 (-100~100)",
+      "additionalProperties": {"type": "integer", "minimum": -100, "maximum": 100}
+    },
+    "perks": {"$ref": "#/$defs/FactionPerks"},
+    "ranks": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/FactionRank"},
+      "minItems": 1,
+      "description": "势力内等级体系"
+    },
+    "exclusiveQuests": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "势力专属任务ID"
+    },
+    "exclusiveSkills": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "势力专属技能ID"
+    },
+    "visual": {
+      "type": "object",
+      "properties": {
+        "emblem": {"type": "string"},
+        "color_primary": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"},
+        "color_secondary": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"},
+        "banner_2d": {"type": "string"},
+        "banner_3d": {"type": "string"}
+      }
+    },
+    "isJoinable": {"type": "boolean", "default": true},
+    "leaveConsequences": {
+      "type": "object",
+      "properties": {
+        "relationsChange": {"type": "object"},
+        "buffRemove": {"type": "array", "items": {"type": "string"}},
+        "storyLock": {"type": "array", "items": {"type": "string"}}
+      }
+    }
+  },
+  "$defs": {
+    "Territory": {
+      "type": "object",
+      "properties": {
+        "name": {"type": "string"},
+        "description": {"type": "string"},
+        "mapLocation_2d": {
+          "type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2
+        },
+        "mapLocation_3d": {
+          "type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3,
+          "description": "3D坐标（未来使用）"
+        },
+        "connectedLocations": {"type": "array", "items": {"type": "string"}},
+        "sceneFile_2d": {"type": "string"},
+        "sceneFile_3d": {"type": "string"}
+      }
+    },
+    "FactionAdvantages": {
+      "type": "object",
+      "properties": {
+        "attributeBonus": {
+          "type": "object",
+          "additionalProperties": {"type": "integer"}
+        },
+        "combatBonus": {
+          "type": "object",
+          "properties": {
+            "damageMultiplier": {"type": "number", "default": 1.0},
+            "defenseMultiplier": {"type": "number", "default": 1.0},
+            "hpMultiplier": {"type": "number", "default": 1.0},
+            "speedBonus": {"type": "integer", "default": 0}
+          }
+        },
+        "cultivationBonus": {"type": "number", "default": 1.0},
+        "specialSkill": {"type": "string"}
+      }
+    },
+    "FactionPerks": {
+      "type": "object",
+      "properties": {
+        "buffOnJoin": {"type": "string"},
+        "itemsOnJoin": {"type": "array", "items": {"type": "string"}},
+        "exclusiveNodes": {"type": "array", "items": {"type": "string"}},
+        "discountAtShops": {"type": "number", "default": 0}
+      }
+    },
+    "FactionRank": {
+      "type": "object",
+      "required": ["id", "name", "requiredReputation"],
+      "properties": {
+        "id": {"type": "string"},
+        "name": {"type": "string"},
+        "requiredReputation": {"type": "integer", "minimum": 0, "maximum": 100},
+        "perks": {"$ref": "#/$defs/FactionPerks"},
+        "canRecruit": {"type": "boolean", "default": false},
+        "unlocksSkill": {"type": "string"},
+        "description": {"type": "string"}
+      }
+    }
+  }
+}

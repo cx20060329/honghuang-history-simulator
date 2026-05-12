@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://honghuang-simulator.game/schema/character.schema.json",
+  "title": "洪荒历史模拟器 — 角色 Schema",
+  "description": "可玩角色和 NPC 的完整数据定义。引擎无关，支持 2D 立绘和未来 3D 模型。",
+  "type": "object",
+  "required": ["id", "name", "title", "faction", "attributes", "background"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z_]+$",
+      "description": "角色唯一标识符（英文ID）"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 10,
+      "description": "角色显示名（中文）"
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 20,
+      "description": "称号"
+    },
+    "faction": {
+      "type": "string",
+      "enum": ["yao", "daomen", "wu", "neutral"],
+      "description": "所属势力"
+    },
+    "subfaction": {
+      "type": "string",
+      "description": "子势力（如 阐教/截教/天庭/祖巫）"
+    },
+    "attributes": {"$ref": "#/$defs/AttributeSet"},
+    "startingItems": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "初始持有物品ID列表"
+    },
+    "startingRelationships": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/InitialRelationship"}
+    },
+    "skills": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "初始技能ID列表"
+    },
+    "background": {
+      "type": "string",
+      "minLength": 30,
+      "maxLength": 300,
+      "description": "角色背景故事"
+    },
+    "specialAbility": {"$ref": "#/$defs/SpecialAbility"},
+    "exclusiveNodes": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "角色专属剧情节点ID"
+    },
+    "endings": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["nodeId", "description"],
+        "properties": {
+          "nodeId": {"type": "string"},
+          "description": {"type": "string", "maxLength": 100},
+          "endingType": {
+            "type": "string",
+            "enum": ["transcend", "saint", "ruler", "retire", "fallen", "sacrifice", "neutral"]
+          }
+        }
+      }
+    },
+    "dialogueStyle": {"$ref": "#/$defs/DialogueStyle"},
+    "visual": {"$ref": "#/$defs/CharacterVisual"},
+    "voice": {"$ref": "#/$defs/VoiceConfig"},
+    "gameplay": {"$ref": "#/$defs/GameplayConfig"},
+    "deathNodeId": {
+      "type": "string",
+      "description": "角色死亡时跳转的节点（通用陨落描述）"
+    },
+    "unlockCondition": {
+      "description": "解锁此角色的条件（隐藏角色用）",
+      "$ref": "./common.schema.json#/$defs/Condition"
+    }
+  },
+  "$defs": {
+    "AttributeSet": {
+      "type": "object",
+      "required": ["genjiao", "qiyun", "daohang", "shengwang", "xinxing"],
+      "properties": {
+        "genjiao": {"$ref": "#/$defs/AttributeRange"},
+        "qiyun":   {"$ref": "#/$defs/AttributeRange"},
+        "daohang": {"$ref": "#/$defs/AttributeRange"},
+        "shengwang": {"$ref": "#/$defs/AttributeRange"},
+        "xinxing": {"$ref": "#/$defs/AttributeRange"}
+      }
+    },
+    "AttributeRange": {
+      "type": "object",
+      "required": ["min", "max", "default"],
+      "properties": {
+        "min": {"type": "integer", "minimum": 0, "maximum": 100},
+        "max": {"type": "integer", "minimum": 0, "maximum": 100},
+        "default": {"type": "integer", "minimum": 0, "maximum": 100}
+      }
+    },
+    "InitialRelationship": {
+      "type": "object",
+      "required": ["characterId", "value"],
+      "properties": {
+        "characterId": {"type": "string"},
+        "value": {"type": "integer", "minimum": -100, "maximum": 100},
+        "tags": {
+          "type": "array",
+          "items": {"type": "string"},
+          "maxItems": 5
+        }
+      }
+    },
+    "SpecialAbility": {
+      "type": "object",
+      "required": ["name", "description", "trigger", "effect"],
+      "properties": {
+        "name": {"type": "string"},
+        "description": {"type": "string"},
+        "trigger": {
+          "type": "string",
+          "enum": ["battle_start", "low_hp", "death_prevent", "cultivation", "dialogue", "always", "on_kill"]
+        },
+        "effect": {"type": "string"},
+        "cooldown": {"type": "integer", "default": 0},
+        "duration": {"type": "integer", "default": 3}
+      }
+    },
+    "DialogueStyle": {
+      "type": "object",
+      "properties": {
+        "tone": {
+          "type": "string",
+          "enum": ["威严", "温和", "癫狂", "神秘", "慈悲", "洒脱", "冷漠", "热情", "孤傲", "阴沉"]
+        },
+        "speechPatterns": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "vocabularyNotes": {"type": "string"},
+        "formality": {
+          "type": "string",
+          "enum": ["formal", "semi_formal", "casual", "archaic"]
+        }
+      }
+    },
+    "CharacterVisual": {
+      "type": "object",
+      "description": "角色视觉表现（2D + 3D 兼容）",
+      "properties": {
+        "portrait_2d": {"type": "string"},
+        "avatar_2d": {"type": "string"},
+        "model_3d": {"type": "string", "description": "未来3D模型路径"},
+        "skeleton_3d": {"type": "string", "description": "3D骨骼绑定路径"},
+        "color_theme": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"},
+        "animation_set": {"type": "string"},
+        "height_preset": {
+          "type": "string",
+          "enum": ["tall", "medium", "short", "giant", "divine"]
+        }
+      }
+    },
+    "VoiceConfig": {
+      "type": "object",
+      "description": "语音配置（未来3D + 配音预留）",
+      "properties": {
+        "voice_actor": {"type": "string"},
+        "voice_preset": {"type": "string"},
+        "greeting_clip": {"type": "string"},
+        "battle_cry_clip": {"type": "string"},
+        "death_clip": {"type": "string"}
+      }
+    },
+    "GameplayConfig": {
+      "type": "object",
+      "description": "玩法相关配置",
+      "properties": {
+        "isPlayable": {"type": "boolean", "default": true},
+        "difficulty": {
+          "type": "string",
+          "enum": ["easy", "normal", "hard", "extreme"]
+        },
+        "recommendedFor": {"type": "string"},
+        "hiddenCharacter": {"type": "boolean", "default": false}
+      }
+    }
+  }
+}

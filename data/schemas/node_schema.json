@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://honghuang-simulator.game/schemas/node_schema.json",
+  "title": "剧情节点 Schema",
+  "description": "剧情节点的完整结构定义。所有节点必须通过此 Schema 验证。",
+  "$defs": {
+    "StoryNode": {
+      "type": "object",
+      "required": ["id", "chapter", "phase", "type", "title", "content"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "节点唯一 ID",
+          "pattern": "^(node_|ending_)"
+        },
+        "chapter": {
+          "type": "string",
+          "description": "所属章节（中文显示名）"
+        },
+        "phase": {
+          "type": "string",
+          "description": "阶段标识",
+          "enum": [
+            "dragon_phoenix_war",
+            "dao_mo_war",
+            "zixiao_palace",
+            "wu_yao_rise",
+            "wu_yao_war"
+          ]
+        },
+        "type": {
+          "type": "string",
+          "description": "节点类型",
+          "enum": ["story", "choice", "battle", "ending", "milestone", "hidden"]
+        },
+        "title": {
+          "type": "string",
+          "description": "节点标题（显示给玩家）",
+          "maxLength": 30
+        },
+        "content": {
+          "type": "string",
+          "description": "剧情正文。支持 \\n 换行。目标 100-400 字。"
+        },
+        "innerMonologue": {
+          "type": "string",
+          "description": "角色内心独白（可选）。楷体显示。"
+        },
+        "autoNextId": {
+          "type": "string",
+          "description": "story 类型节点的自动跳转目标"
+        },
+        "choices": {
+          "type": "array",
+          "description": "choice 类型节点的选项列表",
+          "minItems": 1,
+          "maxItems": 6,
+          "items": {"$ref": "#/$defs/Choice"}
+        },
+        "battleConfig": {
+          "$ref": "#/$defs/BattleNodeConfig"
+        },
+        "onEnter": {
+          "type": "array",
+          "description": "进入节点时自动触发的效果",
+          "items": {"$ref": "game_data_schema.json#/$defs/Effect"}
+        },
+        "onExit": {
+          "type": "array",
+          "description": "离开节点时自动触发的效果",
+          "items": {"$ref": "game_data_schema.json#/$defs/Effect"}
+        },
+        "npcPresence": {
+          "type": "array",
+          "description": "此节点出现的 NPC",
+          "items": {"type": "string"}
+        },
+        "location": {
+          "type": "string",
+          "description": "场景位置 ID"
+        },
+        "bgm": {
+          "type": "string",
+          "description": "背景音乐 ID"
+        },
+        "background": {
+          "type": "string",
+          "description": "背景图 ID"
+        }
+      }
+    },
+    "Choice": {
+      "type": "object",
+      "required": ["id", "text", "nextNodeId"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^choice_"
+        },
+        "text": {
+          "type": "string",
+          "description": "选项文本（显示给玩家）",
+          "maxLength": 60
+        },
+        "description": {
+          "type": "string",
+          "description": "选项的额外说明/预览",
+          "maxLength": 100
+        },
+        "conditions": {
+          "type": "array",
+          "description": "选项显示条件",
+          "items": {"$ref": "game_data_schema.json#/$defs/Condition"}
+        },
+        "effects": {
+          "type": "array",
+          "description": "选项执行效果",
+          "items": {"$ref": "game_data_schema.json#/$defs/Effect"}
+        },
+        "nextNodeId": {
+          "type": "string",
+          "description": "跳转目标节点 ID"
+        },
+        "lockedHint": {
+          "type": "string",
+          "description": "选项被锁定时显示的提示文字"
+        },
+        "priority": {
+          "type": "integer",
+          "description": "选项排序优先级(越大越靠前)",
+          "default": 0
+        }
+      }
+    },
+    "BattleNodeConfig": {
+      "type": "object",
+      "description": "battle 类型节点的战斗配置",
+      "required": ["enemyId"],
+      "properties": {
+        "enemyId": {"type": "string"},
+        "formationId": {"type": "string"},
+        "canFlee": {"type": "boolean", "default": true},
+        "victoryNodeId": {"type": "string"},
+        "defeatNodeId": {"type": "string"},
+        "fleeNodeId": {"type": "string"},
+        "maxTurns": {"type": "integer", "default": 50},
+        "dialoguePreBattle": {"type": "string"},
+        "dialoguePostVictory": {"type": "string"},
+        "dialoguePostDefeat": {"type": "string"}
+      }
+    }
+  }
+}

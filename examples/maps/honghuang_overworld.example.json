@@ -1,0 +1,101 @@
+{
+  "example": "map_honghuang_overworld",
+  "map": {
+    "id": "map_honghuang_overworld",
+    "name": "洪荒大地",
+    "chapter": 1,
+    "type": "overworld",
+    "dimensions": {
+      "width_2d": 120,
+      "height_2d": 90,
+      "width_3d": 1200,
+      "height_3d": 20,
+      "depth_3d": 900
+    },
+    "tileset_2d": "assets/tilesets/honghuang_overworld.png",
+    "terrain_3d": "scenes/terrain/honghuang_3d.tscn",
+    "locations": [
+      {
+        "id": "loc_sun_star",
+        "name": "太阳星",
+        "type": "divine_realm",
+        "description": "太阳星核，帝俊与东皇太一的诞生之地。金光万道，温度极高。",
+        "position_2d": [60, 10],
+        "position_3d": [600, 100, 100],
+        "icon": "icon_sun_star",
+        "connectedNodeIds": ["node_dijun_sun_star", "node_taiyi_sun_star"],
+        "accessibleBy": ["yao"],
+        "bgm": "bgm_sun_star",
+        "lightingPreset": "divine_golden"
+      },
+      {
+        "id": "loc_east_sea",
+        "name": "东海龙宫",
+        "type": "faction_base",
+        "description": "龙族祖庭。水晶宫深藏海底，气势恢宏。",
+        "position_2d": [100, 45],
+        "position_3d": [1000, -30, 450],
+        "icon": "icon_dragon_palace",
+        "connectedNodeIds": ["node_phase1_dragon_palace"],
+        "accessibleBy": [],
+        "bgm": "bgm_underwater"
+      },
+      {
+        "id": "loc_buzhou_mountain",
+        "name": "不周山",
+        "type": "wilderness",
+        "description": "盘古之心所化，连接天地的天柱。巍峨入云，不可见顶。",
+        "position_2d": [60, 45],
+        "position_3d": [600, 0, 450],
+        "icon": "icon_mountain",
+        "connectedNodeIds": [
+          "node_phase4_wilderness",
+          "node_phase5_gonggong_pillar"
+        ],
+        "accessibleBy": [],
+        "encounterRate": 0.1,
+        "encounterPool": ["enemy_wild_beast", "enemy_roaming_spirit"],
+        "bgm": "bgm_mountain"
+      },
+      {
+        "id": "loc_blood_sea",
+        "name": "血海",
+        "type": "wilderness",
+        "description": "洪荒极阴之地，万灵之血汇聚。冥河老祖的道场。亡灵飘零，哀嚎不绝。",
+        "position_2d": [20, 70],
+        "position_3d": [200, -50, 700],
+        "icon": "icon_blood_sea",
+        "connectedNodeIds": ["node_minghe_blood_sea", "node_houtu_transformation"],
+        "accessibleBy": [],
+        "encounterRate": 0.25,
+        "encounterPool": ["enemy_undead_soul", "enemy_blood_demon"],
+        "bgm": "bgm_blood_sea",
+        "lightingPreset": "eerie_red"
+      }
+    ],
+    "connections": [
+      {
+        "from": "loc_east_sea",
+        "to": "loc_buzhou_mountain",
+        "type": "fly",
+        "travelTime": 3
+      },
+      {
+        "from": "loc_buzhou_mountain",
+        "to": "loc_blood_sea",
+        "type": "walk",
+        "travelTime": 5,
+        "hiddenUntilDiscovered": true
+      },
+      {
+        "from": "loc_sun_star",
+        "to": "loc_buzhou_mountain",
+        "type": "portal",
+        "travelTime": 1,
+        "requiresFlag": "flag_sun_star_portal_open"
+      }
+    ],
+    "ambientSfx": "sfx_wind_howling",
+    "weatherPresets": ["clear", "storm", "starlight"]
+  }
+}

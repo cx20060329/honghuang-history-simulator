@@ -1,0 +1,68 @@
+{
+  "example": "quest_main_02",
+  "quest": {
+    "id": "quest_main_02_confront_luohuo",
+    "category": "main",
+    "chapter": 2,
+    "title": "暗流之下的真相",
+    "description": "洪荒三族争斗的背后，似乎有一只无形的手在操纵一切。追踪那股魔气的来源，揭开罗睺的阴谋。",
+    "giver": "auto",
+    "prerequisites": {
+      "flags": ["flag_sensed_demon"],
+      "completedQuests": ["quest_main_01_enter_honghuang"],
+      "chapterMin": 1
+    },
+    "stages": [
+      {
+        "id": "stage_investigate_tribes",
+        "order": 0,
+        "description": "调查三族争斗的异常迹象",
+        "type": "reach_node",
+        "target": "node_phase1_investigation",
+        "onCompleteDialogue": "三族的矛盾比表面看起来深得多。有人在暗中挑拨。"
+      },
+      {
+        "id": "stage_track_demon_qi",
+        "order": 1,
+        "description": "追踪那股熟悉的魔气",
+        "type": "reach_node",
+        "target": "node_phase1_sense_demon",
+        "onCompleteDialogue": "这魔气……与混沌中的杀伐之道如出一辙。"
+      },
+      {
+        "id": "stage_discover_luohuo",
+        "order": 2,
+        "description": "找到魔气的主人——罗睺",
+        "type": "reach_node",
+        "target": "node_phase1_luohuo_revealed",
+        "completionCondition": {
+          "type": "flag", "target": "flag_found_luohuo", "operator": "==", "value": true
+        },
+        "onCompleteDialogue": "罗睺！三千混沌魔神之一，掌杀伐之道。原来一切都是他在背后操纵。"
+      }
+    ],
+    "rewards": {
+      "attributes": {"daohang": 15, "qiyun": 10, "shengwang": 10},
+      "items": [{"itemId": "item_demon_sensing_talisman", "quantity": 1}],
+      "relationships": {"hongjun": 10},
+      "achievements": ["ach_first_demon"],
+      "unlocksQuests": ["quest_main_03_dao_mo_war"]
+    },
+    "failureConditions": [
+      {"type": "flag", "target": "flag_ignored_demon", "operator": "==", "value": true}
+    ],
+    "failureConsequences": {
+      "attributes": {"qiyun": -10},
+      "lockedQuests": ["quest_main_03_dao_mo_war"]
+    },
+    "timeLimit": 0,
+    "isRepeatable": false,
+    "isHidden": false,
+    "journalEntry": "罗睺，三千混沌魔神。他在暗中操纵三族争斗，似乎在图谋更大的事。我必须查清真相。",
+    "hints": [
+      "或许可以去龙族或凤族的领地探探风声。",
+      "那股魔气的感觉与混沌中的杀伐之道很像。"
+    ],
+    "tags": ["main_story", "luohuo", "demon", "investigation"]
+  }
+}

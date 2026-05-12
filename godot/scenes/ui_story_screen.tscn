@@ -1,0 +1,149 @@
+[gd_scene load_steps=2 format=3 uid="uid://c_story_screen_0001"]
+
+[ext_resource type="Script" path="res://scripts/ui_story_screen.gd" id="1_script"]
+
+[node name="StoryScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.102, 0.102, 0.18, 1)
+
+[node name="HUD" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 1.0
+offset_bottom = 50.0
+grow_horizontal = 2
+
+[node name="AttrLabel" type="Label" parent="HUD"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+text = "根脚: --  气运: --  道行: --  声望: --  心性: --"
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.831, 0.686, 0.216, 1)
+
+[node name="MainLayout" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.1
+anchor_top = 0.08
+anchor_right = 0.9
+anchor_bottom = 0.85
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 15
+
+[node name="StoryPanel" type="Panel" parent="MainLayout"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TitleLabel" type="Label" parent="MainLayout/StoryPanel"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 0.0
+anchor_right = 1.0
+offset_bottom = 40.0
+text = ""
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.831, 0.686, 0.216, 1)
+theme_override_font_sizes/font_size = 22
+
+[node name="ContentLabel" type="RichTextLabel" parent="MainLayout/StoryPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 50.0
+offset_right = -20.0
+offset_bottom = -80.0
+bbcode_enabled = true
+text = ""
+fit_content = true
+scroll_following = true
+theme_override_colors/default_color = Color(0.960, 0.902, 0.784, 1)
+
+[node name="InnerMonologue" type="Label" parent="MainLayout/StoryPanel"]
+visible = false
+layout_mode = 1
+anchors_preset = 12
+anchor_left = 0.05
+anchor_right = 0.95
+anchor_bottom = 1.0
+offset_top = -60.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.659, 0.565, 0.439, 1)
+
+[node name="DialogueBox" type="Panel" parent="MainLayout/StoryPanel"]
+visible = false
+layout_mode = 1
+anchors_preset = 12
+anchor_left = 0.05
+anchor_right = 0.95
+anchor_bottom = 1.0
+offset_top = -100.0
+
+[node name="SpeakerLabel" type="Label" parent="MainLayout/StoryPanel/DialogueBox"]
+layout_mode = 1
+offset_left = 10.0
+offset_top = 5.0
+offset_right = 200.0
+offset_bottom = 25.0
+theme_override_colors/font_color = Color(0.831, 0.686, 0.216, 1)
+
+[node name="DialogueText" type="Label" parent="MainLayout/StoryPanel/DialogueBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 30.0
+offset_right = -10.0
+offset_bottom = -10.0
+
+[node name="ChoicesContainer" type="VBoxContainer" parent="MainLayout"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ActionPanel" type="Panel" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 6
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -80.0
+grow_horizontal = 2
+
+[node name="ActionBtnContainer" type="HBoxContainer" parent="ActionPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+alignment = 1
+theme_override_constants/separation = 20
+
+[node name="CultivateBtn" type="Button" parent="ActionPanel/ActionBtnContainer"]
+layout_mode = 2
+text = "修炼"
+[node name="MapBtn" type="Button" parent="ActionPanel/ActionBtnContainer"]
+layout_mode = 2
+text = "地图"
+[node name="SaveBtn" type="Button" parent="ActionPanel/ActionBtnContainer"]
+layout_mode = 2
+text = "存档"
+[node name="WorldBtn" type="Button" parent="ActionPanel/ActionBtnContainer"]
+layout_mode = 2
+text = "世界"

@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://honghuang-simulator.game/schema/world_state.schema.json",
+  "title": "洪荒历史模拟器 — 世界状态 Schema",
+  "description": "追踪整个游戏世界的全局状态变量。所有章节/角色共享此状态。支持 Godot 字典直接映射。",
+  "type": "object",
+  "required": ["meta", "worldVariables", "globalFlags", "timeline"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "properties": {
+        "version": {"type": "string"},
+        "lastTick": {"type": "integer", "description": "最后一帧/节点的序号"},
+        "activeChapter": {"type": "integer", "minimum": 1, "maximum": 5},
+        "activePhase": {
+          "type": "string",
+          "enum": ["dragon_phoenix_war", "dao_mo_war", "zixiao_palace", "wu_yao_rise", "wu_yao_war"]
+        }
+      }
+    },
+    "worldVariables": {
+      "type": "object",
+      "description": "世界级状态变量（所有角色共享）",
+      "required": [
+        "reincarnation_exists", "sky_is_intact", "heaven_court_established",
+        "tribes_status", "demon_influence", "undead_population",
+        "human_population", "dao_saints_count", "tiandao_stability"
+      ],
+      "properties": {
+        "reincarnation_exists": {
+          "type": "boolean",
+          "default": false,
+          "description": "六道轮回是否建立。false时亡灵泛滥，全体角色每10节点心性-3。"
+        },
+        "sky_is_intact": {
+          "type": "boolean",
+          "default": true,
+          "description": "天是否完整。false时天道磨损翻倍。"
+        },
+        "heaven_court_established": {
+          "type": "boolean",
+          "default": false,
+          "description": "天庭是否建立。true时妖族角色声望+15。"
+        },
+        "tribes_status": {
+          "type": "string",
+          "enum": ["peace", "tense", "war", "fallen"],
+          "default": "tense",
+          "description": "三族状态"
+        },
+        "demon_influence": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "default": 5,
+          "description": "魔气影响度。>30时触发心魔事件概率增加。"
+        },
+        "undead_population": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "default": 10,
+          "description": "亡灵数量。越高野外遭遇亡灵概率越高。"
+        },
+        "human_population": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "default": 0,
+          "description": "人族发展度。0表示人族尚未诞生或刚诞生。"
+        },
+        "dao_saints_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 7,
+          "default": 0,
+          "description": "已证道的圣人数量。达到7时圣人系统锁定。"
+        },
+        "tiandao_stability": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "default": 80,
+          "description": "天道稳定度。归零则天地崩溃(Game Over)。"
+        }
+      }
+    },
+    "globalFlags": {
+      "type": "object",
+      "description": "全局事件标记",
+      "additionalProperties": {"type": "boolean"}
+    },
+    "timeline": {
+      "type": "array",
+      "description": "已触发事件的时间序列",
+      "items": {"$ref": "#/$defs/TimelineEntry"}
+    },
+    "factionStates": {
+      "type": "object",
+      "description": "各势力当前状态",
+      "additionalProperties": {"$ref": "#/$defs/FactionState"}
+    },
+    "characterStates": {
+      "type": "object",
+      "description": "各角色的世界级状态",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "isAlive": {"type": "boolean", "default": true},
+          "currentPhase": {"type": "string"},
+          "currentNodeId": {"type": "string"}
+        }
+      }
+    },
+    "eraModifiers": {
+      "type": "object",
+      "description": "各时代的全局修正",
+      "additionalProperties": {"$ref": "#/$defs/EraModifier"}
+    }
+  },
+  "$defs": {
+    "TimelineEntry": {
+      "type": "object",
+      "required": ["eventId", "timestamp"],
+      "properties": {
+        "eventId": {"type": "string"},
+        "timestamp": {"type": "integer"},
+        "chapter": {"type": "integer"},
+        "phase": {"type": "string"},
+        "triggeredBy": {"type": "string", "description": "角色ID或'system'"}
+      }
+    },
+    "FactionState": {
+      "type": "object",
+      "properties": {
+        "power": {"type": "integer", "minimum": -100, "maximum": 100},
+        "influence": {"type": "integer", "minimum": 0, "maximum": 100},
+        "isActive": {"type": "boolean"},
+        "leaderId": {"type": "string"},
+        "memberCount": {"type": "integer", "minimum": 0}
+      }
+    },
+    "EraModifier": {
+      "type": "object",
+      "properties": {
+        "attritionInterval": {"type": "integer", "description": "天道磨损间隔(节点数)"},
+        "attritionAmount": {"type": "integer", "description": "每次磨损量"},
+        "cultivationMultiplier": {"type": "number"},
+        "combatDifficulty": {"type": "number"}
+      }
+    }
+  }
+}

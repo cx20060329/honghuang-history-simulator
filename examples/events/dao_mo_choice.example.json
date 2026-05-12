@@ -1,0 +1,58 @@
+{
+  "example": "node_phase2_start",
+  "node": {
+    "id": "node_phase2_start",
+    "chapter": "第二章·道魔之战",
+    "phase": "dao_mo_war",
+    "type": "choice",
+    "title": "魔踪已现",
+    "content": "三族大战落幕，但真正的危机才刚刚浮现。\n\n罗睺在战场中央现身，以诛仙四剑布下绝杀之阵。杀伐之气充塞天地——若任其证道，洪荒将化为永恒的炼狱。\n\n鸿钧、杨眉、阴阳、乾坤四圣赶到。他们需要你的力量。\n\n你的选择，将决定洪荒的命运。",
+    "innerMonologue": "这便是传说中的魔祖罗睺么……好可怕的杀意。我若置身事外，是否还能独善其身？",
+    "choices": [
+      {
+        "id": "choice_p2_follow_hongjun",
+        "text": "追随鸿钧，共抗罗睺",
+        "description": "加入四圣，为正道而战（声望+15）",
+        "conditions": [],
+        "effects": [
+          {"type": "attribute_change", "target": "shengwang", "value": 15},
+          {"type": "relationship_change", "target": "hongjun", "value": 25},
+          {"type": "flag_set", "target": "flag_hongjun_path", "value": true}
+        ],
+        "nextNodeId": "node_phase2_hongjun_path",
+        "priority": 10
+      },
+      {
+        "id": "choice_p2_observe",
+        "text": "保持警惕，暗中观察",
+        "description": "暂不表态，寻找最佳时机（道行+10）",
+        "conditions": [{"type": "attribute", "target": "xinxing", "operator": ">=", "value": 50}],
+        "effects": [{"type": "attribute_change", "target": "daohang", "value": 10}],
+        "nextNodeId": "node_phase2_neutral_path",
+        "priority": 5
+      },
+      {
+        "id": "choice_p2_luohuo_secret",
+        "text": "罗睺的杀伐之道……似乎另有玄机",
+        "description": "试图理解罗睺的道（危险：心性-15, 解锁隐藏路径）",
+        "conditions": [
+          {"type": "flag", "target": "flag_sensed_demon", "operator": "==", "value": true},
+          {"type": "attribute", "target": "xinxing", "operator": "<=", "value": 60}
+        ],
+        "effects": [
+          {"type": "attribute_change", "target": "xinxing", "value": -15},
+          {"type": "flag_set", "target": "flag_helped_luohuo", "value": true},
+          {"type": "buff_add", "target": "debuff_demon_corruption", "duration": 20}
+        ],
+        "nextNodeId": "node_phase2_luohuo_path",
+        "lockedHint": "需感知过魔气（flag_sensed_demon）且心性≤60",
+        "priority": 0
+      }
+    ],
+    "npcPresence": ["hongjun", "luohuo", "yangmei", "yinyang", "qiankun"],
+    "location": "loc_battlefield_central",
+    "background": "bg_dao_mo_war",
+    "bgm": "bgm_crisis",
+    "tags": ["key_choice", "faction_deciding", "chapter_transition"]
+  }
+}

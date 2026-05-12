@@ -1,0 +1,11 @@
+# honghuang_theme.tres — 洪荒古风 UI 主题
+# 类太吾绘卷/鬼谷八荒风格：暗色底 + 金色点缀 + 古铜边框
+
+[resource]
+script = Theme
+
+;; 默认字体设置
+default_font_size = 16
+
+;; 颜色定义
+;; 主背景: #1a1a2e  卡片: #16213e  金色: #d4af37  文字: #f5e6c8  古铜: #8b7355

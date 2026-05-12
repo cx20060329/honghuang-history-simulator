@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://honghuang-simulator.game/schemas/game_data.schema.json",
+  "title": "洪荒历史模拟器 - 根数据 Schema",
+  "description": "game_data_full.json 的顶级结构定义。数据驱动架构的核心。",
+  "type": "object",
+  "required": ["meta", "storyNodes", "characters", "achievements"],
+  "properties": {
+    "meta": {
+      "$ref": "#/$defs/Meta"
+    },
+    "globalEvents": {
+      "type": "array",
+      "description": "世界级事件定义",
+      "items": {"$ref": "#/$defs/GlobalEvent"}
+    },
+    "factions": {
+      "type": "array",
+      "description": "势力定义",
+      "items": {"$ref": "#/$defs/Faction"}
+    },
+    "characters": {
+      "type": "array",
+      "description": "可玩角色定义（15位）",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/Character"}
+    },
+    "storyNodes": {
+      "type": "array",
+      "description": "剧情节点（119+, 目标300+）",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/StoryNode"}
+    },
+    "achievements": {
+      "type": "array",
+      "description": "成就定义",
+      "items": {"$ref": "#/$defs/Achievement"}
+    },
+    "items": {
+      "type": "array",
+      "description": "物品/法宝定义",
+      "items": {"$ref": "#/$defs/Item"}
+    },
+    "skills": {
+      "type": "array",
+      "description": "技能/道法定义",
+      "items": {"$ref": "#/$defs/Skill"}
+    },
+    "buffs": {
+      "type": "object",
+      "description": "Buff/Debuff 定义字典",
+      "additionalProperties": {"$ref": "#/$defs/Buff"}
+    },
+    "enemies": {
+      "type": "array",
+      "description": "敌人定义",
+      "items": {"$ref": "#/$defs/Enemy"}
+    },
+    "formations": {
+      "type": "array",
+      "description": "阵法定义",
+      "items": {"$ref": "#/$defs/Formation"}
+    },
+    "dialogues": {
+      "type": "array",
+      "description": "对话树定义",
+      "items": {"$ref": "#/$defs/DialogueTree"}
+    },
+    "maps": {
+      "type": "array",
+      "description": "地图/场景定义",
+      "items": {"$ref": "#/$defs/Map"}
+    }
+  },
+  "$defs": {
+    "Meta": {
+      "type": "object",
+      "required": ["version", "lastUpdated"],
+      "properties": {
+        "version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+        "lastUpdated": {"type": "string", "format": "date"},
+        "author": {"type": "string"},
+        "description": {"type": "string"},
+        "totalNodes": {"type": "integer", "minimum": 0},
+        "totalCharacters": {"type": "integer", "minimum": 1},
+        "features": {
+          "type": "array",
+          "items": {"type": "string"}
+        }
+      }
+    },
+    "Character": {
+      "$ref": "character_schema.json#/$defs/Character"
+    },
+    "StoryNode": {
+      "$ref": "node_schema.json#/$defs/StoryNode"
+    },
+    "GlobalEvent": {
+      "$ref": "event_schema.json#/$defs/GlobalEvent"
+    },
+    "Faction": {
+      "$ref": "faction_schema.json#/$defs/Faction"
+    },
+    "Battle": {
+      "$ref": "battle_schema.json#/$defs/Battle"
+    },
+    "Achievement": {
+      "type": "object",
+      "required": ["id", "name", "description", "condition"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^ach_"},
+        "name": {"type": "string"},
+        "description": {"type": "string"},
+        "condition": {"$ref": "#/$defs/Condition"}
+      }
+    },
+    "Item": {
+      "$ref": "item_schema.json#/$defs/Item"
+    },
+    "Skill": {
+      "$ref": "battle_schema.json#/$defs/Skill"
+    },
+    "Buff": {
+      "type": "object",
+      "required": ["name", "description", "attribute", "value", "isDebuff"],
+      "properties": {
+        "name": {"type": "string"},
+        "description": {"type": "string"},
+        "attribute": {"type": "string", "enum": ["genjiao", "qiyun", "daohang", "shengwang", "xinxing", "all"]},
+        "value": {"type": "integer"},
+        "duration": {"type": "integer", "default": 5},
+        "isDebuff": {"type": "boolean"}
+      }
+    },
+    "Enemy": {
+      "$ref": "battle_schema.json#/$defs/Enemy"
+    },
+    "Formation": {
+      "$ref": "battle_schema.json#/$defs/Formation"
+    },
+    "DialogueTree": {
+      "$ref": "dialogue_schema.json#/$defs/DialogueTree"
+    },
+    "Map": {
+      "$ref": "map_schema.json#/$defs/Map"
+    },
+    "Condition": {
+      "type": "object",
+      "required": ["type", "target", "operator", "value"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["attribute", "flag", "character", "item", "relationship", "faction", "achievement", "compound"]
+        },
+        "target": {"type": "string", "description": "条件判断目标"},
+        "operator": {"type": "string", "enum": ["==", "!=", ">=", "<=", ">", "<", "has", "!has"]},
+        "value": {"description": "比较值 (bool/number/string)"},
+        "requireFlag": {"type": "string", "description": "额外需要的 flag"}
+      }
+    },
+    "Effect": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "attribute_change", "flag_set", "relationship_change",
+            "item_add", "item_remove", "buff_add", "buff_remove",
+            "achievement_unlock", "faction_power_change",
+            "global_event_trigger", "goto_node", "battle_start",
+            "dialogue_trigger", "death", "ending"
+          ]
+        },
+        "target": {"type": "string"},
+        "value": {},
+        "duration": {"type": "integer"}
+      }
+    }
+  }
+}

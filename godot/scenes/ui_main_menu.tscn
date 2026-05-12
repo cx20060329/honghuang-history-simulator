@@ -1,0 +1,96 @@
+[gd_scene load_steps=2 format=3 uid="uid://c_main_menu_0001"]
+
+[ext_resource type="Script" path="res://scripts/ui_main_menu.gd" id="1_script"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.102, 0.102, 0.18, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.1
+anchor_right = 0.5
+anchor_bottom = 0.9
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="TitleLabel" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+text = "洪 荒 历 史 模 拟 器"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+text = "天地为棋盘 · 众生为棋子"
+horizontal_alignment = 1
+
+[node name="CharScroll" type="ScrollContainer" parent="VBoxContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(500, 200)
+
+[node name="CharacterGrid" type="GridContainer" parent="VBoxContainer/CharScroll"]
+layout_mode = 2
+columns = 5
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+
+[node name="BtnContainer" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 30
+
+[node name="NewGameBtn" type="Button" parent="VBoxContainer/BtnContainer"]
+layout_mode = 2
+text = "开 始 新 游 戏"
+custom_minimum_size = Vector2(180, 50)
+theme_override_colors/font_color = Color(0.831, 0.686, 0.216, 1)
+
+[node name="LoadGameBtn" type="Button" parent="VBoxContainer/BtnContainer"]
+layout_mode = 2
+text = "读 取 存 档"
+custom_minimum_size = Vector2(180, 50)
+
+[node name="CharDetailPanel" type="Panel" parent="."]
+visible = false
+layout_mode = 1
+offset_left = 50.0
+offset_top = 200.0
+offset_right = 350.0
+offset_bottom = 550.0
+
+[node name="DetailLabel" type="Label" parent="CharDetailPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="SaveSlotsPanel" type="Panel" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.3
+anchor_top = 0.2
+anchor_right = 0.7
+anchor_bottom = 0.8
+
+[node name="SlotsGrid" type="GridContainer" parent="SaveSlotsPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+columns = 1

@@ -1,0 +1,600 @@
+{
+  "meta": {
+    "chapter": 1,
+    "title": "龙汉初劫",
+    "phase": "dragon_phoenix_war",
+    "nodeCount": 22,
+    "themes": ["三族争霸", "罗睺阴谋", "洪荒初劫"]
+  },
+  "nodes": [
+    {
+      "id": "node_c1_chaos_birth",
+      "scene": "bg_chaos_void",
+      "bgm": "bgm_creation",
+      "narration": "混沌如鸡子。无边无际，无形无状。你于其中沉浮，不知年月，不知春秋。忽有一日，一道光撕裂了混沌——那光名为盘古。",
+      "dialogue": null,
+      "innerMonologue": "这是……何处？我是……谁？混沌给出了它的答案——一声开天辟地的巨响。",
+      "type": "story",
+      "effects": [],
+      "worldChanges": {"tiandao_stability": 0, "era": "chaos"},
+      "nextNodes": {"auto": "node_c1_pangu_falls"}
+    },
+    {
+      "id": "node_c1_pangu_falls",
+      "scene": "bg_sky_forming",
+      "bgm": "bgm_creation_epic",
+      "narration": "盘古双手撑天，双足踏地，如是支撑了一万八千年。力竭而倒。气息化为风云，声音化为雷霆。左目为日，右目为月。四肢为四极，五体为五岳。血液为江河，发髭为星辰。盘古死了。洪荒活了。",
+      "dialogue": null,
+      "innerMonologue": "盘古……他把自己化作了这个世界。而我，便是这片天地间最早的生灵之一。",
+      "type": "story",
+      "effects": [{"type": "flag_set", "target": "flag_pangu_fallen", "value": true}],
+      "worldChanges": {"tiandao_stability": 20, "era": "creation"},
+      "nextNodes": {"auto": "node_c1_incarnate"}
+    },
+    {
+      "id": "node_c1_incarnate",
+      "scene": "bg_honghuang_panorama",
+      "bgm": "bgm_exploration",
+      "narration": "你于混沌中孕育亿万载，今朝化形而出。放眼望去——清气升而为天，浊气降而为地。远处龙吟破长空，凤鸣震九霄，麒麟踏裂大地。三族鼎立的洪荒画卷在你眼前展开。",
+      "dialogue": null,
+      "innerMonologue": "这就是洪荒。天地初开，万物竞生。我能感受到空气中弥漫的先天灵气——这是最好的时代，也是最危险的时代。",
+      "type": "story",
+      "effects": [
+        {"type": "attribute_change", "target": "daohang", "value": 5},
+        {"type": "flag_set", "target": "flag_entered_honghuang", "value": true}
+      ],
+      "worldChanges": {"tribes_status": "tense"},
+      "nextNodes": {"auto": "node_c1_first_choice"}
+    },
+    {
+      "id": "node_c1_first_choice",
+      "scene": "bg_wilderness_crossroads",
+      "bgm": "bgm_decision",
+      "narration": "你立于虚空之中，感受着洪荒大地的脉动。脚下是苍茫大地，头顶是无尽星空。三族的势力范围清晰可辨——东海的龙吟、南方的凤鸣、中央的麒麟之势。一个苍老而悠远的声音在你心底响起。",
+      "dialogue": {
+        "speaker": "???",
+        "text": "天地为棋盘，众生为棋子。但你——或许能成为执棋之人。",
+        "tone": "神秘"
+      },
+      "innerMonologue": "这声音……是谁？无论如何，他说得对。我不能只是旁观。",
+      "type": "choice",
+      "choices": [
+        {
+          "id": "choice_c1_explore",
+          "text": "独自游历，观察洪荒局势",
+          "description": "保持中立，积蓄实力。道行+5。",
+          "effects": [{"type": "attribute_change", "target": "daohang", "value": 5}],
+          "nextNodeId": "node_c1_sense_demon"
+        },
+        {
+          "id": "choice_c1_dragon",
+          "text": "前往东海，拜访龙族",
+          "description": "与龙族建立联系。需根脚≥85。",
+          "conditions": [{"type": "attribute", "target": "genjiao", "operator": ">=", "value": 85}],
+          "effects": [{"type": "relationship_change", "target": "zulong", "value": 10}],
+          "nextNodeId": "node_c1_dragon_palace",
+          "lockedHint": "需根脚≥85，方能入龙族之眼"
+        },
+        {
+          "id": "choice_c1_phoenix",
+          "text": "前往不死火山，拜访凤族",
+          "description": "与凤族建立联系。需根脚≥85。",
+          "conditions": [{"type": "attribute", "target": "genjiao", "operator": ">=", "value": 85}],
+          "effects": [{"type": "relationship_change", "target": "yuanfeng", "value": 10}],
+          "nextNodeId": "node_c1_phoenix_mountain",
+          "lockedHint": "需根脚≥85，方能承受不死火山的烈焰"
+        },
+        {
+          "id": "choice_c1_secluded",
+          "text": "寻一处洞府，闭关修炼",
+          "description": "远离纷争，专注修行。道行+10，声望-5。",
+          "effects": [
+            {"type": "attribute_change", "target": "daohang", "value": 10},
+            {"type": "attribute_change", "target": "shengwang", "value": -5}
+          ],
+          "nextNodeId": "node_c1_secluded_cave"
+        }
+      ],
+      "effects": [],
+      "worldChanges": {},
+      "nextNodes": {}
+    },
+    {
+      "id": "node_c1_sense_demon",
+      "scene": "bg_wilderness_dusk",
+      "bgm": "bgm_unease",
+      "narration": "你行走于洪荒大地，目睹三族各据一方。龙族的水族大军在江海中操练，凤族的羽翼遮蔽了半边天空，麒麟的铁蹄在大地上回响。表面相安无事，暗地里杀机四伏。\n\n忽然，你感到了一丝异样——一股若有若无的气息从三族领地的交界处传来。那气息……不属于龙，不属于凤，不属于麒麟。冰冷、阴鸷，带着纯粹的杀意。",
+      "dialogue": null,
+      "innerMonologue": "这是什么气息？三族之中绝无如此纯粹的杀伐之意。有什么东西——有什么东西在暗中窥视着这一切。",
+      "type": "choice",
+      "choices": [
+        {
+          "id": "choice_c1_track_demon",
+          "text": "暗中追踪这股魔气",
+          "description": "深入调查，揭开真相。道行+5。",
+          "effects": [
+            {"type": "attribute_change", "target": "daohang", "value": 5},
+            {"type": "flag_set", "target": "flag_sensed_demon", "value": true},
+            {"type": "flag_set", "target": "flag_investigated_demon", "value": true}
+          ],
+          "nextNodeId": "node_c1_demon_trail"
+        },
+        {
+          "id": "choice_c1_ignore",
+          "text": "暂不理会，继续观察三族",
+          "description": "也许只是错觉。专注眼前之事。",
+          "effects": [],
+          "nextNodeId": "node_c1_tribes_tension"
+        }
+      ],
+      "effects": [],
+      "worldChanges": {"demon_influence": 5},
+      "nextNodes": {}
+    },
+    {
+      "id": "node_c1_demon_trail",
+      "scene": "bg_dark_valley",
+      "bgm": "bgm_demon_presence",
+      "narration": "你循着那股魔气追踪而去。穿过三族领地的交界处，来到一处无人知晓的深谷。谷中弥漫着淡淡的血雾，草木枯萎，生灵绝迹。\n\n在谷底深处，你看到了一个人影。他背对着你，一袭黑袍在风中猎猎作响。他的周身萦绕着浓得化不开的杀伐之气——那不是杀生的罪孽，而是一种纯粹的道。杀伐之道。",
+      "dialogue": {
+        "speaker": "罗睺",
+        "text": "居然有人能感知到我的存在……有趣。你——叫什么名字？",
+        "tone": "阴沉而饶有兴致"
+      },
+      "innerMonologue": "这个人……他的气息与盘古开天时的三千混沌魔神如出一辙。他是谁？为何潜伏于此？",
+      "type": "choice",
+      "choices": [
+        {
+          "id": "choice_c1_question_luohuo",
+          "text": "「你究竟是何人？为何潜伏于此？」",
+          "description": "正面质问。声望+5。",
+          "effects": [
+            {"type": "attribute_change", "target": "shengwang", "value": 5},
+            {"type": "flag_set", "target": "flag_found_luohuo", "value": true}
+          ],
+          "nextNodeId": "node_c1_luohuo_reveal"
+        },
+        {
+          "id": "choice_c1_pretend_ignorance",
+          "text": "「在下偶然路过，打扰了。」",
+          "description": "假装不知，保全自身。心性+5。",
+          "effects": [{"type": "attribute_change", "target": "xinxing", "value": 5}],
+          "nextNodeId": "node_c1_escape_demon"
+        }
+      ],
+      "effects": [],
+      "worldChanges": {"demon_influence": 10},
+      "nextNodes": {}
+    },
+    {
+      "id": "node_c1_luohuo_reveal",
+      "scene": "bg_dark_valley_close",
+      "bgm": "bgm_luohuo_theme",
+      "narration": "那人缓缓转过身来。他的面容——或者说他没有面容。层层杀伐之气笼罩着他的脸，只露出一双血红的眼睛。那双眼睛里没有恶意，却比任何恶意都令人恐惧——那是纯粹的、不含任何情感的杀意。",
+      "dialogue": {
+        "speaker": "罗睺",
+        "text": "吾名罗睺。三千混沌魔神之一，掌杀伐之道。盘古开天时我侥幸存活，蛰伏至今。你可知道——这洪荒最不缺的，就是争斗。三族争霸，杀伐不息。这对我来说，便是最美妙的乐章。",
+        "tone": "癫狂而危险"
+      },
+      "innerMonologue": "他在吸收三族争斗的杀伐之力！他欲以此证道——若他成功，洪荒将化为永恒的杀戮场。",
+      "type": "choice",
+      "choices": [
+        {
+          "id": "choice_c1_expose_luohuo",
+          "text": "「你的阴谋，我必揭露于天下！」",
+          "description": "与罗睺敌对。声望+15，罗睺关系-50。",
+          "effects": [
+            {"type": "attribute_change", "target": "shengwang", "value": 15},
+            {"type": "relationship_change", "target": "luohuo", "value": -50},
+            {"type": "flag_set", "target": "flag_exposed_luohuo", "value": true}
+          ],
+          "nextNodeId": "node_c1_escape_luohuo"
+        },
+        {
+          "id": "choice_c1_understand_luohuo",
+          "text": "「杀伐……亦是一条道。请前辈指教。」",
+          "description": "试图理解罗睺之道。心性-10，解锁隐藏路径。",
+          "effects": [
+            {"type": "attribute_change", "target": "xinxing", "value": -10},
+            {"type": "relationship_change", "target": "luohuo", "value": 20},
+            {"type": "flag_set", "target": "flag_helped_luohuo", "value": true}
+          ],
+          "nextNodeId": "node_c1_luohuo_teaching",
+          "lockedHint": "此路将步入魔道"
+        }
+      ],
+      "effects": [],
+      "worldChanges": {"demon_influence": 15},
+      "nextNodes": {}
+    },
+    {
+      "id": "node_c1_luohuo_teaching",
+      "scene": "bg_dark_valley_blood_moon",
+      "bgm": "bgm_luohuo_teaching",
+      "narration": "罗睺血红的眼睛中闪过一丝赞许。他抬起手，一缕纯粹的杀伐之力在他指尖凝聚。那不是嗜血的疯狂，而是一种极为精纯的道——如同刀锋，它不分善恶，只追求锋利本身。",
+      "dialogue": {
+        "speaker": "罗睺",
+        "text": "你小子倒有几分见识。杀伐并非邪恶——它是秩序的另一面。天地若无杀伐，万物不灭，天地不堪重负。鸿钧那老东西，只知造化，不懂毁灭。你且看着——三族之战，便是我的道场。",
+        "tone": "阴沉而有感染力"
+      },
+      "innerMonologue": "他说得不全无道理。但吸收杀伐之力证道……这条路走到尽头，会是什么？",
+      "type": "story",
+      "effects": [
+        {"type": "attribute_change", "target": "daohang", "value": 8},
+        {"type": "flag_set", "target": "flag_understood_killing_dao", "value": true}
+      ],
+      "worldChanges": {"demon_influence": 20},
+      "nextNodes": {"auto": "node_c1_tribes_tension"}
+    },
+    {
+      "id": "node_c1_escape_luohuo",
+      "scene": "bg_wilderness_dawn",
+      "bgm": "bgm_escape",
+      "narration": "你从深谷中脱身而出。罗睺没有追赶——或许是觉得你不值一提，或许是故意放你离去。无论如何，你已经知道了真相：三族争斗的背后，有一双血红色的眼睛在注视。",
+      "dialogue": null,
+      "innerMonologue": "我必须将此事告知三族……但他们会相信我吗？还是说，我应该先积蓄力量？",
+      "type": "story",
+      "effects": [{"type": "attribute_change", "target": "daohang", "value": 3}],
+      "worldChanges": {},
+      "nextNodes": {"auto": "node_c1_tribes_tension"}
+    },
+    {
+      "id": "node_c1_dragon_palace",
+      "scene": "bg_dragon_palace",
+      "bgm": "bgm_dragon_court",
+      "narration": "东海之下，万丈深渊之中，一座水晶宫殿巍然矗立。珊瑚为柱，珍珠为帘，夜明珠照亮了整个海底。龙族守卫分列两侧，鳞甲闪烁着寒光。\n\n在大殿深处，一位身披玄金龙袍的老者端坐于珊瑚王座之上。他便是祖龙——洪荒鳞甲之祖，四海之主。",
+      "dialogue": {
+        "speaker": "祖龙",
+        "text": "远道而来者，报上名来。这东海龙宫，可不是什么人都能进的。",
+        "tone": "威严而审视"
+      },
+      "innerMonologue": "好强大的气息。祖龙不愧是龙族始祖，光是端坐于此，便有一种让人想要俯首的威压。",
+      "type": "choice",
+      "choices": [
+        {
+          "id": "choice_c1_help_dragon",
+          "text": "「龙族威震四海，在下愿为龙族效力。」",
+          "description": "加入龙族阵营。祖龙关系+25。",
+          "effects": [
+            {"type": "relationship_change", "target": "zulong", "value": 25},
+            {"type": "flag_set", "target": "flag_dragon_ally", "value": true}
+          ],
+          "nextNodeId": "node_c1_dragon_expansion"
+        },
+        {
+          "id": "choice_c1_warn_dragon",
+          "text": "「三族相争，恐有渔翁得利。」",
+          "description": "警告罗睺的阴谋。需flag_sensed_demon。",
+          "conditions": [{"type": "flag", "target": "flag_sensed_demon", "operator": "==", "value": true}],
+          "effects": [
+            {"type": "relationship_change", "target": "zulong", "value": 5},
+            {"type": "attribute_change", "target": "shengwang", "value": 10}
+          ],
+          "nextNodeId": "node_c1_zulong_suspicion",
+          "lockedHint": "需先感知魔气"
+        },
+        {
+          "id": "choice_c1_neutral_dragon",
+          "text": "「在下只是路过，想见识龙族风采。」",
+          "description": "保持中立。道行+3。",
+          "effects": [{"type": "attribute_change", "target": "daohang", "value": 3}],
+          "nextNodeId": "node_c1_tribes_tension"
+        }
+      ],
+      "effects": [],
+      "worldChanges": {},
+      "nextNodes": {}
+    },
+    {
+      "id": "node_c1_phoenix_mountain",
+      "scene": "bg_phoenix_volcano",
+      "bgm": "bgm_phoenix_fire",
+      "narration": "不死火山口，烈焰冲天。岩浆如血般流淌，空气灼热得足以熔化金石。然而在这炼狱般的景象中，却有一只华美至极的巨鸟在烈焰中优雅地梳理羽翼。她的每一根羽毛都燃烧着不灭的火焰——这便是元凤，凤族始祖。",
+      "dialogue": {
+        "speaker": "元凤",
+        "text": "能走到这里的，都不是等闲之辈。说吧，你所为何来？",
+        "tone": "高贵而直接"
+      },
+      "innerMonologue": "凤族的高傲是刻在血脉里的。元凤的眼中没有敌意，但也没有多少兴趣——除非我能证明自己的价值。",
+      "type": "choice",
+      "choices": [
+        {
+          "id": "choice_c1_help_phoenix",
+          "text": "「凤族翱翔九天，在下愿共襄盛举。」",
+          "description": "加入凤族阵营。元凤关系+25。",
+          "effects": [
+            {"type": "relationship_change", "target": "yuanfeng", "value": 25},
+            {"type": "flag_set", "target": "flag_phoenix_ally", "value": true}
+          ],
+          "nextNodeId": "node_c1_phoenix_strategy"
+        },
+        {
+          "id": "choice_c1_phoenix_secret",
+          "text": "「请教涅槃之秘。」",
+          "description": "向元凤请教不死之道。道行+10。需根脚≥90。",
+          "conditions": [{"type": "attribute", "target": "genjiao", "operator": ">=", "value": 90}],
+          "effects": [
+            {"type": "attribute_change", "target": "daohang", "value": 10},
+            {"type": "flag_set", "target": "flag_phoenix_secret", "value": true}
+          ],
+          "nextNodeId": "node_c1_tribes_tension",
+          "lockedHint": "需根脚≥90方能领悟涅槃之力"
+        }
+      ],
+      "effects": [],
+      "worldChanges": {},
+      "nextNodes": {}
+    },
+    {
+      "id": "node_c1_secluded_cave",
+      "scene": "bg_cave_meditation",
+      "bgm": "bgm_cultivation",
+      "narration": "你寻了一处偏僻的洞府，远离三族纷争。洞中灵气充裕，钟乳石上滴落的水珠都蕴含着先天灵气。你闭目入定，心神沉入大道之中。外界千年纷争，洞中不知岁月。",
+      "dialogue": null,
+      "innerMonologue": "外界纷扰不息，而我的道心愈发清明。或许这便是我该走的路——无为，方能无不为。",
+      "type": "story",
+      "effects": [
+        {"type": "attribute_change", "target": "daohang", "value": 15},
+        {"type": "attribute_change", "target": "xinxing", "value": 5}
+      ],
+      "worldChanges": {},
+      "nextNodes": {"auto": "node_c1_emerge_cave"}
+    },
+    {
+      "id": "node_c1_tribes_tension",
+      "scene": "bg_battlefield_distant",
+      "bgm": "bgm_tension_rising",
+      "narration": "洪荒的气氛愈发紧张。龙族的水族大军开始向内陆水系渗透，凤族的空中巡游越来越逼近麒麟族的腹地，而麒麟族则加固了陆地上的每一座要塞。小摩擦已经演变为边境冲突。\n\n空气中弥漫着一股山雨欲来的紧迫感。一些有远见的先天神魔已经开始选择立场——或明哲保身。",
+      "dialogue": null,
+      "innerMonologue": "大战在即。我该站在何处？还是说……我该试着阻止这一切？",
+      "type": "choice",
+      "choices": [
+        {
+          "id": "choice_c1_prepare_war",
+          "text": "准备迎接大战",
+          "description": "积蓄力量，在乱世中壮大自身。道行+10。",
+          "effects": [{"type": "attribute_change", "target": "daohang", "value": 10}],
+          "nextNodeId": "node_c1_war_erupts"
+        },
+        {
+          "id": "choice_c1_try_peace",
+          "text": "试图调停三族",
+          "description": "奔走于三族之间，尝试化解纷争。声望+10，气运-5。",
+          "effects": [
+            {"type": "attribute_change", "target": "shengwang", "value": 10},
+            {"type": "attribute_change", "target": "qiyun", "value": -5}
+          ],
+          "nextNodeId": "node_c1_peace_attempt"
+        },
+        {
+          "id": "choice_c1_investigate_more",
+          "text": "继续调查暗中的那股力量",
+          "description": "三族大战或许只是表象。需flag_sensed_demon。",
+          "conditions": [{"type": "flag", "target": "flag_sensed_demon", "operator": "==", "value": true}],
+          "effects": [{"type": "attribute_change", "target": "daohang", "value": 5}],
+          "nextNodeId": "node_c1_deep_investigation",
+          "lockedHint": "需感知到魔气"
+        }
+      ],
+      "effects": [],
+      "worldChanges": {"tribes_status": "war_bound"},
+      "nextNodes": {}
+    },
+    {
+      "id": "node_c1_peace_attempt",
+      "scene": "bg_neutral_ground",
+      "bgm": "bgm_diplomacy",
+      "narration": "你奔走于龙宫、火山和麒麟崖之间，试图劝说三族首领克制。然而三方皆有自己的理由：龙族说麒麟侵犯了他们的水域，凤族说这是平衡力量的最佳时机，麒麟族说他们只是在保卫家园。\n\n没有人愿意先放下兵器。你意识到这场大战已经超出了你一人之力所能阻止的范围。",
+      "dialogue": {
+        "speaker": "始麒麟",
+        "text": "你说得有理。但麒麟族已无退路。龙族的水军已经在长江上游集结，我不能坐视家园被淹没。和平——需要双方都有诚意才行。",
+        "tone": "疲惫而坚定"
+      },
+      "innerMonologue": "或许这就是洪荒的宿命。有些争斗，注定要发生。",
+      "type": "story",
+      "effects": [
+        {"type": "attribute_change", "target": "shengwang", "value": 5},
+        {"type": "flag_set", "target": "flag_tried_peace", "value": true}
+      ],
+      "worldChanges": {},
+      "nextNodes": {"auto": "node_c1_war_erupts"}
+    },
+    {
+      "id": "node_c1_deep_investigation",
+      "scene": "bg_ancient_battlefield",
+      "bgm": "bgm_investigation",
+      "narration": "你深入调查，发现了一个触目惊心的事实：三族之间的许多冲突，都有被操纵的痕迹。一头发狂的龙族幼兽毁掉麒麟祭坛？有人在它的饮水中下了药。凤族密使泄漏给麒麟族的假情报？那位'密使'根本不存在。\n\n每一桩每一件，都指向同一个人——罗睺。",
+      "dialogue": null,
+      "innerMonologue": "原来这一切都是罗睺的手笔。他在用三族的血与火，淬炼他的杀伐之道。若三族大战全面爆发，他的力量将膨胀到无人可制的程度。",
+      "type": "story",
+      "effects": [
+        {"type": "attribute_change", "target": "daohang", "value": 8},
+        {"type": "flag_set", "target": "flag_deep_investigation_done", "value": true},
+        {"type": "flag_set", "target": "flag_exposed_luohuo", "value": true}
+      ],
+      "worldChanges": {"demon_influence": 10},
+      "nextNodes": {"auto": "node_c1_war_erupts"}
+    },
+    {
+      "id": "node_c1_war_erupts",
+      "scene": "bg_great_war",
+      "bgm": "bgm_war_epic",
+      "narration": "大战终于爆发了。四海之水倒灌大陆，万千水族在龙族将领的率领下冲向内陆。天空中，凤族战士的羽翼遮蔽了日光，烈焰如雨般倾泻。麒麟族统领的走兽大军在陆地上以血肉之躯迎接两面的冲击。\n\n天地变色，日月无光。这是洪荒自开天以来最惨烈的战争——三族大战。",
+      "dialogue": null,
+      "innerMonologue": "这就是龙汉初劫。洪荒第一次浩劫。天地在哭泣——我听到了。但我无力阻止。",
+      "type": "story",
+      "effects": [
+        {"type": "attribute_change", "target": "qiyun", "value": -3},
+        {"type": "attribute_change", "target": "daohang", "value": 3}
+      ],
+      "worldChanges": {
+        "tribes_status": "war",
+        "undead_population": 30,
+        "tiandao_stability": -20,
+        "demon_influence": 30
+      },
+      "nextNodes": {"auto": "node_c1_luohuo_appears"}
+    },
+    {
+      "id": "node_c1_luohuo_appears",
+      "scene": "bg_battlefield_center",
+      "bgm": "bgm_luohuo_climax",
+      "narration": "三族战士的鲜血汇成了河流。杀伐之气弥漫天地——这正是罗睺等待的时刻。\n\n战场中央，一道血红色的光柱冲天而起。罗睺从虚空中走出，身周环绕着四柄剑——诛仙剑、戮仙剑、陷仙剑、绝仙剑。四剑悬于四方，一座绝杀之阵顷刻间笼罩了整个战场。\n\n杀伐之力如潮水般涌向罗睺。他的气息在疯狂攀升。三族将士停止了对彼此的攻伐——他们都感受到了：一个远比三族战争更可怕的威胁正在成型。",
+      "dialogue": {
+        "speaker": "罗睺",
+        "text": "三万年了。我蛰伏三万年，等的就是这一刻。杀伐之力充塞天地——我以此证道，洪荒当以杀伐为纲！鸿钧！你在何处？来看我如何取代你！",
+        "tone": "癫狂而得意"
+      },
+      "innerMonologue": "这就是他的目的——以三族的血与火为阶梯，登上圣人之位。我们必须阻止他。",
+      "type": "choice",
+      "choices": [
+        {
+          "id": "choice_c1_stand_against",
+          "text": "站出来，与罗睺正面对峙",
+          "description": "公然反抗罗睺。声望+20。",
+          "effects": [
+            {"type": "attribute_change", "target": "shengwang", "value": 20},
+            {"type": "flag_set", "target": "flag_stood_against_luohuo", "value": true}
+          ],
+          "nextNodeId": "node_c1_four_saints_arrive"
+        },
+        {
+          "id": "choice_c1_secret_aid",
+          "text": "暗中协助罗睺",
+          "description": "助罗睺一臂之力。需flag_helped_luohuo。",
+          "conditions": [{"type": "flag", "target": "flag_helped_luohuo", "operator": "==", "value": true}],
+          "effects": [
+            {"type": "relationship_change", "target": "luohuo", "value": 30},
+            {"type": "flag_set", "target": "flag_aided_luohuo_war", "value": true}
+          ],
+          "nextNodeId": "node_c1_luohuo_rising",
+          "lockedHint": "需此前已与罗睺结下因果"
+        }
+      ],
+      "effects": [],
+      "worldChanges": {"demon_influence": 50},
+      "nextNodes": {}
+    },
+    {
+      "id": "node_c1_four_saints_arrive",
+      "scene": "bg_four_lights",
+      "bgm": "bgm_saints_arrival",
+      "narration": "就在罗睺的力量即将突破极限时，四道圣光自天际而来。\n\n东方，造化之光——鸿钧道人手持造化玉牒。\n南方，时空之光——杨眉大仙周身时空扭曲。\n西方，阴阳之光——阴阳老祖掌阴阳二气。\n北方，乾坤之光——乾坤老祖怀抱乾坤之力。\n\n四圣降临。洪荒最强的四位存在，同时到场。",
+      "dialogue": {
+        "speaker": "鸿钧",
+        "text": "罗睺。你以杀伐证道，本无不可。但你不该以苍生为祭品。收手吧。",
+        "tone": "淡然却有不可违抗的威严"
+      },
+      "innerMonologue": "鸿钧……这便是盘古之后，洪荒最强者的声音。平淡如水，却重若万钧。",
+      "type": "story",
+      "effects": [
+        {"type": "flag_set", "target": "flag_four_saints_arrived", "value": true},
+        {"type": "attribute_change", "target": "qiyun", "value": 5}
+      ],
+      "worldChanges": {"tiandao_stability": 10},
+      "nextNodes": {"auto": "node_c1_zhuxian_formation"}
+    },
+    {
+      "id": "node_c1_zhuxian_formation",
+      "scene": "bg_zhuxian_swords",
+      "bgm": "bgm_zhuxian_formation",
+      "narration": "罗睺不答。他双手一合，四剑齐鸣！诛仙剑阵全面展开。红光漫天，杀机无穷。四圣各守一方，欲从四门同时攻入。\n\n诛仙剑门——鸿钧踏入。戮仙剑门——杨眉进入。陷仙剑门——阴阳面对。绝仙剑门——乾坤相抗。四圣对四剑。洪荒的命运系于这一战。",
+      "dialogue": {
+        "speaker": "罗睺",
+        "text": "诛仙剑阵，非四圣不能破。你们四个都来了——很好。若你们破了阵，我罗睺甘愿陨落。若破不了——整个洪荒便是我杀伐之道的祭品！",
+        "tone": "疯狂的决心"
+      },
+      "innerMonologue": "这一幕，千万年后仍会被洪荒众生铭记。",
+      "type": "story",
+      "effects": [{"type": "flag_set", "target": "flag_witnessed_zhuxian", "value": true}],
+      "worldChanges": {"demon_influence": 70, "tiandao_stability": -30},
+      "nextNodes": {"auto": "node_c1_saints_break_through"}
+    },
+    {
+      "id": "node_c1_saints_break_through",
+      "scene": "bg_zhuxian_collapse",
+      "bgm": "bgm_breaking_through",
+      "narration": "四圣各显神通。鸿钧以造化玉牒抵住诛仙剑的杀伐之力。杨眉以时空之道凝固戮仙剑的攻势。阴阳老祖以阴阳二气化解陷仙剑的困锁。乾坤老祖以天地之力硬撼绝仙剑的绝灭。\n\n四剑之间的联系出现了裂痕。鸿钧趁隙直入阵眼——与罗睺面对面。",
+      "dialogue": {
+        "speaker": "鸿钧",
+        "text": "杀伐有尽，造化无穷。罗睺——你的道，走到尽头了。",
+        "tone": "平静中蕴含着不可抗拒的力量"
+      },
+      "innerMonologue": "鸿钧的造化之道……在对抗杀伐时竟能将其转化为生机。这便是大道的至高境界吗？",
+      "type": "choice",
+      "choices": [
+        {
+          "id": "choice_c1_witness_end",
+          "text": "见证这一战的结局",
+          "description": "亲眼目睹道魔之战的终章。成就解锁。",
+          "effects": [
+            {"type": "achievement_unlock", "target": "ach_witness_dao_mo"},
+            {"type": "attribute_change", "target": "daohang", "value": 10}
+          ],
+          "nextNodeId": "node_c1_luohuo_falls"
+        },
+        {
+          "id": "choice_c1_save_luohuo_spark",
+          "text": "在罗睺陨落前取一缕杀伐本源",
+          "description": "冒险获取罗睺的道种。需flag_helped_luohuo。",
+          "conditions": [{"type": "flag", "target": "flag_helped_luohuo", "operator": "==", "value": true}],
+          "effects": [
+            {"type": "buff_add", "target": "debuff_demon_corruption", "duration": 30},
+            {"type": "flag_set", "target": "flag_killing_dao_spark", "value": true}
+          ],
+          "nextNodeId": "node_c1_luohuo_falls",
+          "lockedHint": "需与罗睺有因果牵连"
+        }
+      ],
+      "effects": [],
+      "worldChanges": {},
+      "nextNodes": {}
+    },
+    {
+      "id": "node_c1_luohuo_falls",
+      "scene": "bg_luohuo_defeat",
+      "bgm": "bgm_fall_of_demon",
+      "narration": "鸿钧手中的造化玉牒绽放出前所未有的光芒。杀伐之力在这光芒中如冰雪消融。罗睺露出了第一个——也是最后一个——不是癫狂的表情。那是释然。",
+      "dialogue": {
+        "speaker": "罗睺",
+        "text": "呵……原来如此。造化不是创造——是转化。你赢了，鸿钧。但你且记住——杀伐之道不会消亡。只要这世间还有纷争，我便不死不灭。",
+        "tone": "临终的清醒"
+      },
+      "innerMonologue": "罗睺虽败，但他最后一句话令人不寒而栗。杀伐之道，真的会随着他的陨落而终结吗？",
+      "type": "story",
+      "effects": [
+        {"type": "flag_set", "target": "flag_luohuo_defeated", "value": true},
+        {"type": "flag_set", "target": "flag_dragon_phoenix_war_end", "value": true}
+      ],
+      "worldChanges": {
+        "demon_influence": -50,
+        "tiandao_stability": 30,
+        "tribes_status": "fallen",
+        "zhuxian_swords_secured": true
+      },
+      "nextNodes": {"auto": "node_c1_aftermath"}
+    },
+    {
+      "id": "node_c1_aftermath",
+      "scene": "bg_sunset_battlefield",
+      "bgm": "bgm_aftermath",
+      "narration": "罗睺自爆元神，无边魔气散入洪荒，化为域外天魔。诛仙四剑被鸿钧收摄，镇压于紫霄宫中。\n\n战争结束了。但代价惨重。\n\n祖龙被镇压于东海海眼之下。元凤于不死火山涅槃封存。始麒麟以身化麒麟崖赎罪。三族始祖，一镇一封一死。龙族、凤族、麒麟族——曾经统治洪荒的三大种族，自此退出了历史舞台。\n\n洪荒的第一场浩劫，以三族的覆灭而落幕。",
+      "dialogue": null,
+      "innerMonologue": "龙汉初劫结束了。但我知道——这仅仅是洪荒无尽量劫中的第一劫。更大的风暴，还在后面。",
+      "type": "story",
+      "effects": [
+        {"type": "attribute_change", "target": "daohang", "value": 10},
+        {"type": "attribute_change", "target": "qiyun", "value": 5},
+        {"type": "achievement_unlock", "target": "ach_survived_first_calamity"}
+      ],
+      "worldChanges": {
+        "zulong_status": "sealed",
+        "yuanfeng_status": "sealed",
+        "shiqilin_status": "sacrificed",
+        "undead_population": 50,
+        "chapter_1_complete": true
+      },
+      "nextNodes": {"auto": "node_c2_start"}
+    }
+  ]
+}

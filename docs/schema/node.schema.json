@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://honghuang-simulator.game/schema/node.schema.json",
+  "title": "洪荒历史模拟器 — 剧情节点 Schema",
+  "description": "剧情节点的完整结构定义。支持 story/choice/battle/ending/milestone/hidden 六种节点类型。引擎无关，Godot 可通过 JSON.parse 直接加载。",
+  "type": "object",
+  "required": ["id", "chapter", "phase", "type", "title", "content"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^(node_|ending_)[a-z0-9_]+$",
+      "description": "节点唯一标识符。story节点以node_开头，结局以ending_开头。"
+    },
+    "chapter": {
+      "type": "string",
+      "description": "章节显示名，如'第一章·龙汉初劫'"
+    },
+    "phase": {
+      "type": "string",
+      "enum": [
+        "dragon_phoenix_war",
+        "dao_mo_war",
+        "zixiao_palace",
+        "wu_yao_rise",
+        "wu_yao_war"
+      ],
+      "description": "阶段标识符，用于引擎按章节过滤节点"
+    },
+    "type": {
+      "type": "string",
+      "enum": ["story", "choice", "battle", "ending", "milestone", "hidden"],
+      "description": "节点类型"
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 30,
+      "description": "节点标题（UI显示）"
+    },
+    "content": {
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 800,
+      "description": "剧情正文，支持 \\n 换行。目标 100-400 字。"
+    },
+    "innerMonologue": {
+      "type": "string",
+      "maxLength": 300,
+      "description": "角色内心独白（可选），以楷体/斜体显示"
+    },
+    "autoNextId": {
+      "type": "string",
+      "description": "story/milestone 类型的自动跳转目标节点ID"
+    },
+    "choices": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "items": {"$ref": "#/$defs/Choice"},
+      "description": "choice 类型的选项列表"
+    },
+    "battleConfig": {
+      "$ref": "#/$defs/BattleNodeConfig",
+      "description": "battle 类型的战斗配置"
+    },
+    "endingType": {
+      "type": "string",
+      "enum": ["transcend", "saint", "ruler", "retire", "fallen", "sacrifice", "neutral"],
+      "description": "ending 类型的结局分类"
+    },
+    "onEnter": {
+      "type": "array",
+      "items": {"$ref": "./common.schema.json#/$defs/Effect"},
+      "description": "进入节点时自动触发"
+    },
+    "onExit": {
+      "type": "array",
+      "items": {"$ref": "./common.schema.json#/$defs/Effect"},
+      "description": "离开节点时自动触发"
+    },
+    "npcPresence": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "此节点出现的NPC角色ID列表"
+    },
+    "location": {
+      "type": "string",
+      "description": "场景位置ID，引用 maps/ 中的数据"
+    },
+    "bgm": {
+      "type": "string",
+      "description": "背景音乐资源ID"
+    },
+    "background": {
+      "type": "string",
+      "description": "背景图资源ID（2D精灵 或 3D天空盒）"
+    },
+    "background_3d": {
+      "type": "string",
+      "description": "3D场景资源路径（未来使用）"
+    },
+    "cameraPreset": {
+      "type": "string",
+      "description": "镜头预设 (2D: 固定/跟随, 3D: 机位/角度)"
+    },
+    "priority": {
+      "type": "integer",
+      "default": 0,
+      "description": "节点排序优先级"
+    },
+    "tags": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "节点标签，用于过滤和搜索"
+    }
+  },
+  "$defs": {
+    "Choice": {
+      "type": "object",
+      "required": ["id", "text", "nextNodeId"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^choice_[a-z0-9_]+$"
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "选项显示文本"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "选项的额外提示/预览"
+        },
+        "conditions": {
+          "type": "array",
+          "items": {"$ref": "./common.schema.json#/$defs/Condition"},
+          "description": "选项可见条件"
+        },
+        "effects": {
+          "type": "array",
+          "items": {"$ref": "./common.schema.json#/$defs/Effect"},
+          "description": "选项选择后执行的效果"
+        },
+        "nextNodeId": {
+          "type": "string",
+          "description": "跳转目标节点ID"
+        },
+        "lockedHint": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "选项锁定时显示的提示"
+        },
+        "priority": {
+          "type": "integer",
+          "default": 0
+        }
+      }
+    },
+    "BattleNodeConfig": {
+      "type": "object",
+      "required": ["enemyId"],
+      "properties": {
+        "enemyId": {"type": "string"},
+        "formationId": {"type": "string"},
+        "canFlee": {"type": "boolean", "default": true},
+        "victoryNodeId": {"type": "string"},
+        "defeatNodeId": {"type": "string"},
+        "fleeNodeId": {"type": "string"},
+        "maxTurns": {"type": "integer", "default": 50},
+        "dialoguePreBattle": {"type": "string"},
+        "dialoguePostVictory": {"type": "string"},
+        "dialoguePostDefeat": {"type": "string"}
+      }
+    }
+  }
+}
